@@ -32,4 +32,3 @@ def main():
     clickButton(waitForObject(names.frToolbar_tbDeleteProfile_QToolButton))
     clickButton(waitForObject(names.sclProfiles_Test1_ProfileButton))
     clickButton(waitForObject(names.question_OK_QPushButton))
-   
