@@ -21,10 +21,7 @@ def main():
     snooze(2)
 
   
-    try:
-
-       
-        # test.vp("Verified Preset Screen")
+    try:     
 
         waitForObject(
             names.apollo_centralWidget_QStackedWidget
@@ -49,12 +46,7 @@ def main():
         clickButton(
             waitForObject(names.apollo_btPresets_QPushButton)
         )
-        test.vp("Verified Preset Screen")
-
-        snooze(2)
-
-        test.log("Clicked Presets button on sidebar")
-
+        
     except Exception as e:
 
         test.fail(
