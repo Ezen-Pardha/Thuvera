@@ -13,17 +13,6 @@ def main():
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Deutsch (Germany)"), 169, 35, Qt.NoModifier, Qt.LeftButton)
     
     clickButton(waitForObject(names.apollo_btHome_QPushButton))
-
-    mouseClick(waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget), 18, 9, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.centralWidget_lbHeader_QLabel), 57, 3, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.apollo_lbHeader_QLabel), 52, 2, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.centralWidget_lbPower_QLabel), 38, 9, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.centralWidget_lbPulseWidth_QLabel), 105, 33, Qt.NoModifier, Qt.LeftButton)
-    clickButton(waitForObject(names.centralWidget_pbPulsedMode_QToolButton))
-    clickButton(waitForObject(names.centralWidget_pbCwMode_QToolButton))
-    mouseClick(waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget), 457, 469, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 155, 48, Qt.NoModifier, Qt.LeftButton)
-
     test.compare(str(waitForObjectExists(names.stateSwitch_lbStandby_QLabel).text), "STAND-BY")
     test.compare(waitForObjectExists(names.stateSwitch_lbStandby_QLabel).visible, True)
     test.log("Home/Treatment Screen Standby Mode Verification")

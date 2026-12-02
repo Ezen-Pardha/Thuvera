@@ -17,7 +17,7 @@ EXCEL_PATH = os.path.abspath(
 )
 
 
-LANGUAGE = "Spanish"
+LANGUAGE = "Bulgarian"
 
 
 
@@ -500,7 +500,5 @@ def validate_localization(
         excel_strings=excel_strings,
         expected_english_strings=expected_strings
     )
-    
-    
     
     

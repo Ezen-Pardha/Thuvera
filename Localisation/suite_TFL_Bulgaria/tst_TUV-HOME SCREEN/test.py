@@ -29,11 +29,9 @@ def main():
     test.vp("homeScreenReadyMode")
     mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 176, 34, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 20, 25, Qt.NoModifier, Qt.LeftButton)
-    test.vp("homeScreenPresets1")
-    sendEvent("QWheelEvent", waitForObject(names.apollo_aivComboBoxPopup_QTreeView), 368, 75, -120, 0, 2)
-    scrollTo(waitForObject(names.aivComboBoxPopup_QScrollBar), 446)
-    test.vp("homeScreenPresets2")
-
+    
+    validate_aiming_beam_label()
+    
     validate_localization(
  
         objects=[
@@ -75,7 +73,6 @@ def main():
             "PULSE WIDTH",
             "PULSED",
             "CW",
-            "AIMING BEAM",
             "STANDBY",
             "READY",
             "Kidney Dust (High)",

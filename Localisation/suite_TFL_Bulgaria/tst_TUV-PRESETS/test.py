@@ -53,7 +53,6 @@ def main():
             "Kidney Fragment (High)",
             "Kidney Fragment (Low)",
             "Ureter (Fragment)",
-           # "Ureter Fragment",
             "Ureter Dust",
             "Bladder Fragment",
             "COAG",

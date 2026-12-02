@@ -159,6 +159,9 @@ def main():
     mouseClick(waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget), 416, 461, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 114, 36, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 205, 50, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_aiming_beam_label()
+    
     validate_localization(
         objects=[
             waitForObject(names.centralWidget_lbHeader_QLabel),
@@ -179,7 +182,6 @@ def main():
             "PULSE WIDTH",
             "PULSED",
             "CW",
-            "AIMING BEAM",
             "READY",
             "STANDBY"
         ],
