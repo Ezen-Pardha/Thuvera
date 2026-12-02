@@ -429,3 +429,5 @@ apollo_lbProfileName_QLabel = {"name": "lbProfileName", "type": "QLabel", "visib
 apollo_keyboardFrame_QFrame_2 = {"name": "keyboardFrame", "occurrence": 2, "type": "QFrame", "visible": 1, "window": apollo_MainWindow}
 keyboardFrame_KeyButton_2 = {"container": apollo_keyboardFrame_QFrame_2, "text": "⌫", "type": "KeyButton", "unnamed": 1, "visible": 1}
 keyboardFrame_Enter_KeyButtonEnter_2 = {"container": apollo_keyboardFrame_QFrame_2, "text": "Enter", "type": "KeyButtonEnter", "unnamed": 1, "visible": 1}
+frmHeader_cbSelectAll_QCheckBox = {"container": apollo_frmHeader_QFrame, "name": "cbSelectAll", "type": "QCheckBox", "visible": 1}
+apollo_pbDownload_QPushButton = {"name": "pbDownload", "type": "QPushButton", "visible": 1, "window": apollo_MainWindow}
