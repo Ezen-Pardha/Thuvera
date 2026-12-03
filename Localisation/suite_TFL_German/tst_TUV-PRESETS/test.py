@@ -12,7 +12,7 @@ def main():
     mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 479, 33, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Deutsch (Germany)"), 169, 35, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btPresets_QPushButton))
-    
+
     test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).text), "VOREINSTELLUNGEN")
     test.compare(waitForObjectExists(names.apollo_centralWidget_QWidget_2).visible, True)
     test.compare(str(waitForObjectExists(names.apollo_centralWidget_QWidget_2).windowIconText), "")

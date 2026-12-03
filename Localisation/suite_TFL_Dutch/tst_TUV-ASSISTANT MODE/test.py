@@ -11,13 +11,13 @@ def main():
     open_default_profile_settings()
     mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 471, 39, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Nederlands (The Netherlands)"), 177, 47, Qt.NoModifier, Qt.LeftButton)
-    
+
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
     mouseClick(waitForObject(names.apollo_lbScreenTitle_QLabel), 631, 13, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObject(names.frWizardPlace_TYPE_BEHANDELING_WizardTitle), 149, 21, Qt.NoModifier, Qt.LeftButton)
-    
+
     validate_localization(
         objects=[
             waitForObject(names.apollo_lbScreenTitle_QLabel),
@@ -70,7 +70,7 @@ def main():
             "RECOMMENDED FIBER"
         ],
     )
-    
+
     clickButton(waitForObject(names.frWizardPlace_Klein_6_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_Medium_6_10_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_Groot_10_WizardButton))
@@ -130,7 +130,7 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_BPH_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_Enucleatie_Hemostase_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_Enucleatie_Laag_vermogen_WizardButton))
-       
+
     validate_localization(
         objects=[
             waitForObject(names.frWizardPlace_OPVOEREN_WizardApplyButton),
@@ -159,7 +159,7 @@ def main():
     mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 179, 41, Qt.NoModifier, Qt.LeftButton)
 
     validate_aiming_beam_label()
-    
+
     validate_localization(
         objects=[
             waitForObject(names.centralWidget_lbHeader_QLabel),
@@ -184,7 +184,7 @@ def main():
             "STANDBY"
         ],
     )
-    
+
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 34, 18, Qt.NoModifier, Qt.LeftButton)
 
     validate_localization(
@@ -236,14 +236,14 @@ def main():
     test.compare(str(waitForObjectExists(names.apollo_WizardScreen_WizardScreen).windowIconText), "")
     test.compare(waitForObjectExists(names.apollo_WizardScreen_WizardScreen).visible, True)
     test.log("Assistant Screen Verification")
-    
+
     clickButton(waitForObject(names.frWizardPlace_OPVOEREN_WizardApplyButton))
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 25, 34, Qt.NoModifier, Qt.LeftButton)
 
     test.compare(str(waitForObjectExists(names.apollo_aivComboBoxPopup_QTreeView).windowIconText), "")
     test.compare(waitForObjectExists(names.apollo_aivComboBoxPopup_QTreeView).visible, True)
     test.log("Presets Color Verification in Assistant Treatment Screen")
-    
+
     validate_localization(
         objects=[
             waitForObjectExists(names.aivComboBoxPopup_Nierfragment_QModelIndex),
@@ -264,7 +264,7 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_Ureter_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_OPVOEREN_WizardApplyButton))
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 28, 25, Qt.NoModifier, Qt.LeftButton)
-    
+
     validate_localization(
         objects=[
            waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex_2),
@@ -285,7 +285,7 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_Blaas_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_OPVOEREN_WizardApplyButton))
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 32, 32, Qt.NoModifier, Qt.LeftButton)
-    
+
     validate_localization(
         objects=[
           waitForObjectExists(names.aivComboBoxPopup_Blaasfragmentatie_QModelIndex)
@@ -304,7 +304,7 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_Verdampen_Hemostase_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_OPVOEREN_WizardApplyButton))
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 19, 25, Qt.NoModifier, Qt.LeftButton)
-   
+
     validate_localization(
         objects=[
             waitForObjectExists(names.aivComboBoxPopup_Verdampen_QModelIndex),
@@ -343,8 +343,8 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_Weke_delen_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_Incisie_Hemostase_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_OPVOEREN_WizardApplyButton))
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 33, 24, Qt.NoModifier, Qt.LeftButton)    
-    
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 33, 24, Qt.NoModifier, Qt.LeftButton)
+
     validate_localization(
         objects=[
            waitForObject(names.aivComboBoxPopup_Incisie_QModelIndex)
@@ -358,8 +358,6 @@ def main():
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 31, 27, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JA_QPushButton))
-    
+
     test.compare(waitForObjectExists(names.apollo_ProfileSelectionScreen_ProfileSelectionScreen).visible, True)
     test.log("Screen Verification")
-
-    

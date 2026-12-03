@@ -18,7 +18,7 @@ def main():
     test.log("Presets Screen")
 
     sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 704, 153, -120, 0, 2)
-    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 704, 153, -120, 0, 2)    
+    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 704, 153, -120, 0, 2)
     test.compare(str(waitForObjectExists(names.apollo_centralWidget_QWidget_2).windowIconText), "")
     test.compare(waitForObjectExists(names.apollo_centralWidget_QWidget_2).visible, True)
     test.log("Scrolling through the Presets Screen")

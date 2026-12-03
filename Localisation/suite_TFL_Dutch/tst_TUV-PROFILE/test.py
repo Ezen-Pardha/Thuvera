@@ -37,9 +37,9 @@ def main():
     test.compare(waitForObjectExists(names.sclProfiles_Standaard_ProfileButton).visible, True)
     test.compare(str(waitForObjectExists(names.sclProfiles_Standaard_ProfileButton).windowIconText), "")
     test.log("Profile Screen Verification")
-    
+
     validate_assistant_label()
-    
+
     clickButton(waitForObject(names.frToolbar_tbAddProfile_QToolButton))
     clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
 

@@ -15,7 +15,7 @@ def main():
     test.compare(str(waitForObjectExists(names.apollo_centralWidget_QFrame).windowIconText), "")
     test.compare(waitForObjectExists(names.apollo_centralWidget_QFrame).visible, True)
     test.log("Settings Screen Verification")
-    
+
     validate_localization(
         objects=[
             waitForObject(names.apollo_lbHeader_QLabel),
@@ -23,7 +23,7 @@ def main():
             waitForObject(names.centralWidget_lbVolume_QLabel),
             waitForObject(names.centralWidget_lbBrightness_QLabel),
             waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Deutsch (Germany)"),
-        
+
         ],
         screen_name="Settings Screen",
         expected_strings=[

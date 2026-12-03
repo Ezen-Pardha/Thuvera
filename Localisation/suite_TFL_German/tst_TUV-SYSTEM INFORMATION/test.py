@@ -11,10 +11,10 @@ def main():
     open_default_profile_settings()
     mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 479, 33, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Deutsch (Germany)"), 169, 35, Qt.NoModifier, Qt.LeftButton)
-    
+
     clickButton(waitForObject(names.apollo_btHome_QPushButton))
     clickButton(waitForObject(names.apollo_btUtilities_QPushButton))
-    
+
     test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).text), "SYSTEMINFORMATIONEN")
     test.log("System Information Screen Verification")
 

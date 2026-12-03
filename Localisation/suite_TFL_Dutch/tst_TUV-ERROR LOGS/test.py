@@ -11,14 +11,14 @@ def main():
     open_default_profile_settings()
     mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 471, 39, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Nederlands (The Netherlands)"), 177, 47, Qt.NoModifier, Qt.LeftButton)
-   
+
     clickButton(waitForObject(names.apollo_btUtilities_QPushButton))
     clickButton(waitForObject(names.frmHeader_rbErrorLogs_QRadioButton))
 
     test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).text), "FOUTLOGBOEKEN")
     test.compare(waitForObjectExists(names.apollo_lbHeader_QLabel).visible, True)
     test.log("Error Logs Screen Verification")
-  
+
     validate_localization(
 
         objects=[
@@ -29,7 +29,7 @@ def main():
         waitForObjectExists(names.fOUTBESCHRIJVING_HeaderViewItem),
         waitForObjectExists(names.tvErrorLog_Device_Configuration_Error_Please_restart_the_system_Contact_manufacturer_if_the_error_persists_QModelIndex),
         waitForObjectExists(names.treatmentLogs_pbDownload_QPushButton),
-            
+
         ],
 
         screen_name="ERROR LOGS",

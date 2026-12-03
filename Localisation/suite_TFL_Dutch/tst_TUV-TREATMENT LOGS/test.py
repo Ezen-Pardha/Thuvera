@@ -11,9 +11,9 @@ def main():
     open_default_profile_settings()
     mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 471, 39, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Nederlands (The Netherlands)"), 177, 47, Qt.NoModifier, Qt.LeftButton)
-    
+
     clickButton(waitForObject(names.apollo_btTreatmentLogs_QPushButton))
-    
+
     test.compare(waitForObjectExists(names.apollo_lbHeader_QLabel).visible, True)
     test.log("Treatment Logs Screen Verification")
 
@@ -47,5 +47,5 @@ def main():
             "FIBER",
             "DOWNLOAD"
         ],
-    
+
     )

@@ -11,13 +11,13 @@ def main():
     open_default_profile_settings()
     mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 471, 39, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Nederlands (The Netherlands)"), 177, 47, Qt.NoModifier, Qt.LeftButton)
-    
+
     clickButton(waitForObject(names.apollo_btHome_QPushButton))
 
     test.compare(str(waitForObjectExists(names.apollo_wdProfile_QWidget).windowIconText), "")
     test.compare(waitForObjectExists(names.apollo_wdProfile_QWidget).visible, True)
     test.log("Top Navigation Bar Verification")
-    
+
     validate_localization(
 
         objects=[
@@ -27,9 +27,9 @@ def main():
             waitForObject(names.apollo_lbLasingTimeTitle_QLabel),
             waitForObject(names.apollo_lbTotalEnergyTitle_QLabel),
             waitForObject(names.apollo_lbFiberDiameterTitle_QLabel),
-            waitForObject(names.apollo_lbUsesLeftTitle_QLabel),    
+            waitForObject(names.apollo_lbUsesLeftTitle_QLabel),
             waitForObject(names.apollo_lbExpirationTitle_QLabel),
-            
+
         ],
 
         screen_name="Home Screen",

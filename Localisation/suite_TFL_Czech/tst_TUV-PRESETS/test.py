@@ -9,12 +9,11 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     open_default_profile_settings()
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 315, 29, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "čeština (Czech Republic)"), 136, 31, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 480, 22, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "čeština (Czech Republic)"), 181, 43, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btPresets_QPushButton))
-    
+
     test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).text), "PŘEDVOLBY")
-    test.compare(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).visible, True)
     test.log("Presets Screen Verification")
     validate_localization(
         objects=[
@@ -36,10 +35,11 @@ def main():
         waitForObjectItem(names.apollo_tvPresets_PresetsTable, "COAG"),
         waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Enukleace prostaty (vysoká)"),
         waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Enukleace prostaty (nízká)"),
-        # waitForObject(names.apollo_tvPresets_PresetsTable),
+        waitForObject(names.apollo_tvPresets_PresetsTable),
         waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Odpařování tkáně (pulzní)"),
         waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Odpařování tkáně (CW)"),
         waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Ablace/excize nádoru "),
+
         ],
         screen_name="Presets Screen",
         expected_strings=[

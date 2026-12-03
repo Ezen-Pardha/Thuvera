@@ -21,7 +21,7 @@ def main():
             waitForObjectExists(names.apollo_TextLabel_QLabel),
             waitForObjectExists(names.question_NEIN_QPushButton),
             waitForObjectExists(names.question_JA_QPushButton),
-            
+
         ],
         screen_name="PROFILE",
         expected_strings=[
@@ -32,9 +32,9 @@ def main():
     )
 
     clickButton(waitForObject(names.question_JA_QPushButton))
-    
+
     validate_assistant_label()
-    
+
     test.compare(str(waitForObjectExists(names.sclProfiles_Standard_ProfileButton).text), "Standard")
     test.compare(str(waitForObjectExists(names.sclProfiles_Standard_ProfileButton).windowIconText), "")
     test.compare(waitForObjectExists(names.sclProfiles_Standard_ProfileButton).visible, True)

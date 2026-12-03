@@ -24,13 +24,13 @@ def main():
     test.compare(str(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).text), "GEPULSEERD")
     test.compare(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).visible, True)
     test.log("Add Preset in Pulsed Mode")
-    
+
     clickButton(waitForObject(names.apollo_btCwMode_QToolButton))
     test.compare(str(waitForObjectExists(names.apollo_btCwMode_QToolButton).text), "CW")
     test.compare(waitForObjectExists(names.apollo_btCwMode_QToolButton).visible, True)
     test.log("Add Preset in CW Mode")
     clickButton(waitForObject(names.apollo_btPulsedMode_QToolButton))
-     
+
     validate_localization(
         objects=[
             waitForObject(names.apollo_lbScreenTitle_QLabel_2),
@@ -54,7 +54,7 @@ def main():
             "CW"
         ],
     )
-  
+
     mouseClick(waitForObject(names.apollo_edName_QLineEdit), 87, 20, Qt.NoModifier, Qt.LeftButton)
     waitForObjectExists(names.apollo_edName_QLineEdit).placeholderText, "ADD NAME",
     validate_localization(
@@ -71,7 +71,7 @@ def main():
     clickButton(waitForObject(names.keyboardFrame_1_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_2_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_3_KeyButtonLetter))
-    
+
     validate_localization(
         objects=[
             waitForObject(names.keyboardFrame_Enter_KeyButtonEnter),
@@ -83,7 +83,7 @@ def main():
             "Cancel"
         ],
     )
-    
+
     clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
     clickButton(waitForObject(names.apollo_btSave_QPushButton))
     clickButton(waitForObject(names.frToolbar_tbAddPreset_QToolButton))
@@ -93,7 +93,7 @@ def main():
     clickButton(waitForObject(names.keyboardFrame_2_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_3_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
-    
+
     validate_localization(
         objects=[
 
@@ -106,7 +106,7 @@ def main():
             "CANCEL"
         ],
     )
-    
+
     clickButton(waitForObject(names.apollo_btSave_QPushButton))
     mouseClick(waitForObject(names.apollo_TextLabel_QLabel), 544, 51, Qt.NoModifier, Qt.LeftButton)
 
@@ -137,7 +137,7 @@ def main():
             waitForObjectExists(names.apollo_TextLabel_QLabel),
             waitForObjectExists(names.question_QPushButton_2),
             waitForObjectExists(names.question_OK_QPushButton)
-            
+
         ],
         screen_name="ADD PRESET",
         expected_strings=[
