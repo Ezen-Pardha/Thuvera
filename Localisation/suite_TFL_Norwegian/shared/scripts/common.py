@@ -2,7 +2,6 @@ import openpyxl
 import re
 import os
 import names
-
 from squish import *
 
 SUITE_DIR = os.path.dirname(
@@ -18,7 +17,7 @@ EXCEL_PATH = os.path.abspath(
 )
 
 
-LANGUAGE = "English"
+LANGUAGE = "Norwegian"
 
 
 
@@ -502,7 +501,6 @@ def validate_localization(
         expected_english_strings=expected_strings
     )
     
-    
 def enterpin():
     """Login to the application by accepting the popup and entering PIN 0000."""
     for i in range(4):
@@ -558,9 +556,8 @@ def open_default_profile_settings():
  
     except Exception as error:
         test.fail("FAIL: Open Default Profile Settings - {}".format(error))
-        raise    
-    
-    
+        raise
+#added from here    
 def get_text_lines(obj):
     lines = []
 
@@ -599,4 +596,5 @@ def get_text_lines(obj):
         pass
 
     return lines
-
+    
+    

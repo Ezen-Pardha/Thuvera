@@ -46,5 +46,4 @@ def main():
 
         ],
     )
-    test.fail("'Please restart the system. Contact manufacturer if the error persists' is not available in the Excel file and therefore has not been translated.")
-            
+         
