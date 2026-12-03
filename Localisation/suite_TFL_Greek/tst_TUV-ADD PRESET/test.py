@@ -66,12 +66,6 @@ def main():
     clickButton(waitForObject(names.keyboardFrame_KeyButtonLetter_2))
     clickButton(waitForObject(names.keyboardFrame_KeyButtonLetter_3))
     clickButton(waitForObject(names.keyboardFrame_KeyButtonLetter_4))
-    # clickButton(waitForObject(names.keyboardFrame_p_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_r_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_e_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_s_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_e_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_t_KeyButtonLetter))
     validate_localization(
         objects=[
             waitForObjectExists(names.keyboardFrame_Enter_KeyButtonEnter),
@@ -91,12 +85,6 @@ def main():
     clickButton(waitForObject(names.keyboardFrame_KeyButtonLetter_2))
     clickButton(waitForObject(names.keyboardFrame_KeyButtonLetter_3))
     clickButton(waitForObject(names.keyboardFrame_KeyButtonLetter_4))
-    # clickButton(waitForObject(names.keyboardFrame_p_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_r_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_e_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_s_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_e_KeyButtonLetter))
-    # clickButton(waitForObject(names.keyboardFrame_t_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
     validate_localization(
         objects=[
