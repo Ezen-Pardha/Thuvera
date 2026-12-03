@@ -7,7 +7,7 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     open_default_profile_settings()
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 421, 23, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 99, 22, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Norsk (Norway)"), 94, 21, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btUtilities_QPushButton))
     clickButton(waitForObject(names.frmHeader_rbFiberInfo_QRadioButton))

@@ -3,7 +3,6 @@ import re
 import os
 import names
 import unicodedata
-
 from squish import *
 
 SUITE_DIR = os.path.dirname(
@@ -529,7 +528,6 @@ def validate_localization(
         expected_english_strings=expected_strings
     )
     
-    
 def enterpin():
     """Login to the application by accepting the popup and entering PIN 0000."""
     for i in range(4):
@@ -585,9 +583,8 @@ def open_default_profile_settings():
  
     except Exception as error:
         test.fail("FAIL: Open Default Profile Settings - {}".format(error))
-        raise    
-    
-    
+        raise
+#added from here    
 def get_text_lines(obj):
     lines = []
 
@@ -845,3 +842,4 @@ def validate_assistant_label():
             + " | Actual UI text: "
             + actual_text
         )
+
