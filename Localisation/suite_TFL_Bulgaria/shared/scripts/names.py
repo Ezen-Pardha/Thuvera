@@ -426,3 +426,5 @@ apollo_wdTotalEnergy_QWidget = {"name": "wdTotalEnergy", "type": "QWidget", "vis
 question_ANO_QPushButton = {"container": apollo_Question_MessageBox, "text": "ANO", "type": "QPushButton", "unnamed": 1, "visible": 1}
 question_NE_QPushButton = {"container": apollo_Question_MessageBox, "text": "NE", "type": "QPushButton", "unnamed": 1, "visible": 1}
 apollo_lbApolloLogo_QLabel = {"name": "lbApolloLogo", "type": "QLabel", "visible": 1, "window": apollo_MainWindow}
+apollo_wdProfile_QWidget = {"name": "wdProfile", "type": "QWidget", "visible": 1, "window": apollo_MainWindow}
+apollo_WizardScreen_WizardScreen = {"name": "WizardScreen", "type": "WizardScreen", "visible": 1, "window": apollo_MainWindow}

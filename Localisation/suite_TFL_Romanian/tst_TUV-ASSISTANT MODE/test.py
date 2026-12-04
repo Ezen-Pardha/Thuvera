@@ -8,22 +8,22 @@ def main():
 
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
-    open_default_profile_settings() 
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 467, 24, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Polski (Poland)"), 127, 20, Qt.NoModifier, Qt.LeftButton)
-    
+    open_default_profile_settings()
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 465, 27, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "română (Romania)"), 118, 28, Qt.NoModifier, Qt.LeftButton)
+
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
-    clickButton(waitForObject(names.question_TAK_QPushButton))
+    clickButton(waitForObject(names.question_DA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
-    
+
     validate_localization(
         objects=[
 
             waitForObject(names.apollo_lbScreenTitle_QLabel),
-            waitForObject(names.frWizardPlace_RODZAJ_LECZENIA_WizardTitle),
-            waitForObject(names.frWizardPlace_Litotrypsja_WizardButton),
-            waitForObject(names.frWizardPlace_Tkanki_mi_kkie_WizardButton),
-            waitForObject(names.frWizardPlace_BPH_WizardButton),
+            waitForObject(names.frWizardPlace_TIP_DE_TRATAMENT_WizardTitle),
+            waitForObject(names.frWizardPlace_Litotripsie_WizardButton),
+            waitForObject(names.frWizardPlace_esut_moale_WizardButton),
+            waitForObject(names.frWizardPlace_HBP_WizardButton),
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -35,17 +35,17 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.frWizardPlace_Litotrypsja_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_Nerka_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_Litotripsie_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_Rinichi_WizardButton))
 
     validate_localization(
         objects=[
-            waitForObject(names.frWizardPlace_LOKALIZACJA_WizardTitle),
-            waitForObject(names.frWizardPlace_Nerka_WizardButton),
-            waitForObject(names.frWizardPlace_Moczow_d_WizardButton),
-            waitForObject(names.frWizardPlace_P_cherz_WizardButton),
-            waitForObject(names.frWizardPlace_ROZMIAR_KAMIENIA_MM_WizardTitle),
-            waitForObject(names.frWizardPlace_G_STO_KAMIENIA_HU_WizardTitle),
+            waitForObject(names.frWizardPlace_LOCA_IE_WizardTitle),
+            waitForObject(names.frWizardPlace_DIMENSIUNEA_CALCULULUI_MM_WizardTitle),
+            waitForObject(names.frWizardPlace_DENSITATEA_CALCULULUI_HU_WizardTitle),
+            waitForObject(names.frWizardPlace_Rinichi_WizardButton),
+            waitForObject(names.frWizardPlace_Ureter_WizardButton),
+            waitForObject(names.frWizardPlace_Vezic_urinar_WizardButton),
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -57,7 +57,7 @@ def main():
             "Bladder"
         ],
     )
-    
+
     mouseClick(waitForObject(names.frWizardPlace_Title_QLabel), 272, 32, Qt.NoModifier, Qt.LeftButton)
 
     validate_localization(
@@ -69,19 +69,19 @@ def main():
             "RECOMMENDED FIBER"
         ],
     )
-    
-    clickButton(waitForObject(names.frWizardPlace_Ma_y_6_WizardButton))
-    
+
+    mouseClick(waitForObject(names.frWizardPlace_Mic_6_WizardButton), 133, 34, Qt.NoModifier, Qt.LeftButton)
+
     validate_localization(
         objects=[
 
-            waitForObject(names.frWizardPlace_Ma_y_6_WizardButton),
-            waitForObject(names.frWizardPlace_redni_6_10_WizardButton),
-            waitForObject(names.frWizardPlace_Du_y_10_WizardButton),
-            waitForObject(names.frWizardPlace_Nieznany_WizardButton),
-            waitForObject(names.frWizardPlace_Mi_kki_500_WizardButton),
-            waitForObject(names.frWizardPlace_redni_500_1000_WizardButton),
-            waitForObject(names.frWizardPlace_Twardy_1000_WizardButton),
+            waitForObject(names.frWizardPlace_Mic_6_WizardButton),
+            waitForObject(names.frWizardPlace_Medie_6_10_WizardButton),
+            waitForObject(names.frWizardPlace_Mare_10_WizardButton),
+            waitForObject(names.frWizardPlace_Necunoscut_WizardButton),
+            waitForObject(names.frWizardPlace_Moale_500_WizardButton),
+            waitForObject(names.frWizardPlace_Medie_500_1000_WizardButton),
+            waitForObject(names.frWizardPlace_Tare_1000_WizardButton),
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -95,15 +95,14 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.frWizardPlace_Tkanki_mi_kkie_WizardButton))
-    
+    mouseClick(waitForObject(names.frWizardPlace_esut_moale_WizardButton), 142, 57, Qt.NoModifier, Qt.LeftButton)
+
     validate_localization(
         objects=[
-            waitForObject(names.frWizardPlace_LEWY_PEDA_PRAWY_PEDA_WizardTitle),
-            waitForObject(names.frWizardPlace_Waporyzacja_Hemostaza_WizardButton),
-            waitForObject(names.frWizardPlace_Guz_Hemostaza_WizardButton),
-            waitForObject(names.frWizardPlace_Naci_cie_Hemostaza_WizardButton),
-            waitForObject(names.frWizardPlace_Tkanki_mi_kkie_WizardButton),
+            waitForObject(names.frWizardPlace_PEDAL_ST_NG_PEDAL_DREAPT_WizardTitle),
+            waitForObject(names.frWizardPlace_Vaporizare_Hemostaz_WizardButton),
+            waitForObject(names.frWizardPlace_Tumor_Hemostaz_WizardButton),
+            waitForObject(names.frWizardPlace_Incizie_Hemostaz_WizardButton),
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -116,15 +115,15 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.frWizardPlace_BPH_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_Enukleacja_Niska_moc_WizardButton))
+    mouseClick(waitForObject(names.frWizardPlace_HBP_WizardButton), 122, 71, Qt.NoModifier, Qt.LeftButton)
+    clickButton(waitForObject(names.frWizardPlace_Enuclea_ie_Putere_mic_WizardButton))
 
     validate_localization(
         objects=[
 
-        waitForObject(names.frWizardPlace_Enukleacja_Hemostaza_WizardButton),
-        waitForObject(names.frWizardPlace_Enukleacja_Niska_moc_WizardButton),
-        waitForObject(names.frWizardPlace_DALEJ_WizardApplyButton),
+        waitForObject(names.frWizardPlace_Enuclea_ie_Hemostaz_WizardButton),
+        waitForObject(names.frWizardPlace_Enuclea_ie_Putere_mic_WizardButton),
+        waitForObjectExists(names.frWizardPlace_AVANSARE_WizardApplyButton),
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -134,10 +133,11 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.frWizardPlace_DALEJ_WizardApplyButton))
+
+    clickButton(waitForObject(names.frWizardPlace_AVANSARE_WizardApplyButton))
 
     validate_aiming_beam_label()
-    
+
     validate_localization(
         objects=[
             waitForObject(names.centralWidget_lbHeader_QLabel),
@@ -163,29 +163,30 @@ def main():
             "STANDBY"
         ],
     )
-    
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 25, 21, Qt.NoModifier, Qt.LeftButton)
-  
+
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 22, 24, Qt.NoModifier, Qt.LeftButton)
+
     validate_localization(
-        objects=[        
-        
-            waitForObjectExists(names.aivComboBoxPopup_Enukleacja_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Niska_moc_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Piasek_w_nerkach_wysoki_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Piasek_w_nerkach_niski_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Drobne_kamienie_nerkowe_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Fragment_nerki_wysoki_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Fragment_nerki_niski_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Moczow_d_fragment_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Piasek_w_moczowodzie_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Fragment_p_cherza_moczowego_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_COAG_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Enukleacja_prostaty_wysoki_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Enukleacja_prostaty_niski_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Waporyzacja_tkanki_pulsacyjny_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Waporyzacja_tkanki_CW_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Ablacja_wyci_cie_guza_QModelIndex),      
-            
+        objects=[
+
+        waitForObject(names.comboBox_lbPixmap_QLabel),
+        waitForObjectExists(names.aivComboBoxPopup_Enuclea_ie_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Putere_mic_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Praf_de_calculi_renali_Nivel_nalt_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Praf_de_calculi_renali_Nivel_sc_zut_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Popcorn_renal_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Fragment_renal_Nivel_nalt_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Fragment_renal_Nivel_sc_zut_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Praf_ureteral_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Fragment_n_vezic_urinar_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_COAG_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Enucleat_prostat_Nivel_nalt_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Enucleat_prostat_Nivel_sc_zut_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Vaporizare_esut_pulsatil_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Vaporizare_esut_CW_QModelIndex),
+        waitForObjectExists(names.aivComboBoxPopup_Abla_ia_excizia_tumorii_QModelIndex),
+
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -207,31 +208,30 @@ def main():
         ],
     )
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 15, 25, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 24, 29, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
-    clickButton(waitForObject(names.question_TAK_QPushButton))
+    clickButton(waitForObject(names.question_DA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
-    clickButton(waitForObject(names.frWizardPlace_Litotrypsja_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_Nerka_WizardButton))
-    
-    test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).text), "ASYSTENT")
-    test.compare(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).visible, True)
-    test.compare(waitForObjectExists(names.apollo_WizardScreen_WizardScreen).visible, True)
+    clickButton(waitForObject(names.frWizardPlace_Litotripsie_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_Rinichi_WizardButton))
+
+    test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).text), "ASISTENT")
     test.compare(str(waitForObjectExists(names.apollo_WizardScreen_WizardScreen).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_WizardScreen_WizardScreen).visible, True)
     test.log("Assistant Screen Verification")
-    
-    clickButton(waitForObject(names.frWizardPlace_DALEJ_WizardApplyButton))
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 21, 30, Qt.NoModifier, Qt.LeftButton)
+
+    clickButton(waitForObject(names.frWizardPlace_AVANSARE_WizardApplyButton))
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 36, 20, Qt.NoModifier, Qt.LeftButton)
 
     test.compare(str(waitForObjectExists(names.apollo_aivComboBoxPopup_QTreeView).windowIconText), "")
     test.compare(waitForObjectExists(names.apollo_aivComboBoxPopup_QTreeView).visible, True)
     test.log("Presets Color Verification in Assistant Treatment Screen")
-    
+
     validate_localization(
         objects=[
 
-            waitForObjectExists(names.aivComboBoxPopup_Fragment_nerki_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Piasek_w_nerkach_QModelIndex)
+            waitForObjectExists(names.aivComboBoxPopup_Fragment_renal_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Praf_de_calculi_renali_QModelIndex)
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -240,19 +240,19 @@ def main():
         ],
     )
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 15, 25, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 24, 29, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
-    clickButton(waitForObject(names.question_TAK_QPushButton))
+    clickButton(waitForObject(names.question_DA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
-    clickButton(waitForObject(names.frWizardPlace_Litotrypsja_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_Moczow_d_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_DALEJ_WizardApplyButton))
+    clickButton(waitForObject(names.frWizardPlace_Litotripsie_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_Ureter_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_AVANSARE_WizardApplyButton))
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 31, 23, Qt.NoModifier, Qt.LeftButton)
-    
+
     validate_localization(
         objects=[
-           waitForObjectExists(names.aivComboBoxPopup_Moczow_d_fragment_QModelIndex_2),
-           waitForObjectExists(names.aivComboBoxPopup_Piasek_w_moczowodzie_QModelIndex),
+           waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex_2),
+           waitForObjectExists(names.aivComboBoxPopup_Praf_ureteral_QModelIndex),
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -260,19 +260,19 @@ def main():
             "Ureter Dust"
         ],
     )
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 15, 25, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 24, 29, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
-    clickButton(waitForObject(names.question_TAK_QPushButton))
+    clickButton(waitForObject(names.question_DA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
-    clickButton(waitForObject(names.frWizardPlace_Litotrypsja_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_P_cherz_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_DALEJ_WizardApplyButton))
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 29, 36, Qt.NoModifier, Qt.LeftButton)
-    
+    clickButton(waitForObject(names.frWizardPlace_Litotripsie_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_Vezic_urinar_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_AVANSARE_WizardApplyButton))
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 21, 28, Qt.NoModifier, Qt.LeftButton)
+
     validate_localization(
         objects=[
-            
-          waitForObjectExists(names.aivComboBoxPopup_Fragmentacja_p_cherza_moczowego_QModelIndex)
+
+          waitForObjectExists(names.aivComboBoxPopup_Fragmentarea_vezicii_urinare_QModelIndex)
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -280,20 +280,20 @@ def main():
         ],
     )
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 15, 25, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 24, 29, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
-    clickButton(waitForObject(names.question_TAK_QPushButton))
+    clickButton(waitForObject(names.question_DA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
-    clickButton(waitForObject(names.frWizardPlace_Tkanki_mi_kkie_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_Waporyzacja_Hemostaza_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_DALEJ_WizardApplyButton))
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 24, 29, Qt.NoModifier, Qt.LeftButton)
-    
+    clickButton(waitForObject(names.frWizardPlace_esut_moale_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_Vaporizare_Hemostaz_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_AVANSARE_WizardApplyButton))
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 22, 22, Qt.NoModifier, Qt.LeftButton)
+
     validate_localization(
         objects=[
 
-            waitForObjectExists(names.aivComboBoxPopup_Waporyzacja_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_Hemostaza_QModelIndex)
+            waitForObjectExists(names.aivComboBoxPopup_Vaporizare_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Hemostaz_QModelIndex_2)
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -302,19 +302,19 @@ def main():
         ],
     )
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 15, 25, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 34, 21, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
-    clickButton(waitForObject(names.question_TAK_QPushButton))
+    clickButton(waitForObject(names.question_DA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
-    clickButton(waitForObject(names.frWizardPlace_Tkanki_mi_kkie_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_Guz_Hemostaza_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_DALEJ_WizardApplyButton))
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 24, 31, Qt.NoModifier, Qt.LeftButton)
-   
+    clickButton(waitForObject(names.frWizardPlace_esut_moale_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_Tumor_Hemostaz_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_AVANSARE_WizardApplyButton))
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 31, 23, Qt.NoModifier, Qt.LeftButton)
+
     validate_localization(
         objects=[
 
-            waitForObject(names.aivComboBoxPopup_Guz_QModelIndex)
+            waitForObject(names.aivComboBoxPopup_Tumor_QModelIndex_2)
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -322,19 +322,19 @@ def main():
         ],
     )
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 15, 25, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 24, 29, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
-    clickButton(waitForObject(names.question_TAK_QPushButton))
+    clickButton(waitForObject(names.question_DA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
-    clickButton(waitForObject(names.frWizardPlace_Tkanki_mi_kkie_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_Naci_cie_Hemostaza_WizardButton))
-    clickButton(waitForObject(names.frWizardPlace_DALEJ_WizardApplyButton))
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 18, 26, Qt.NoModifier, Qt.LeftButton)
-   
+    clickButton(waitForObject(names.frWizardPlace_esut_moale_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_Incizie_Hemostaz_WizardButton))
+    clickButton(waitForObject(names.frWizardPlace_AVANSARE_WizardApplyButton))
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 35, 25, Qt.NoModifier, Qt.LeftButton)
+
     validate_localization(
         objects=[
 
-           waitForObject(names.aivComboBoxPopup_Naci_cie_QModelIndex)
+           waitForObject(names.aivComboBoxPopup_Incizie_QModelIndex)
         ],
         screen_name="ASSISTANT MODE",
         expected_strings=[
@@ -344,4 +344,4 @@ def main():
 
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 15, 25, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
-    clickButton(waitForObject(names.question_TAK_QPushButton))
+    clickButton(waitForObject(names.question_DA_QPushButton))
