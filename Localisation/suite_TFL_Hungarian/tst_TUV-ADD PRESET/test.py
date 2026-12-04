@@ -14,13 +14,7 @@ def main():
 
     clickButton(waitForObject(names.apollo_btPresets_QPushButton))
     clickButton(waitForObject(names.frToolbar_tbAddPreset_QToolButton))
-    mouseClick(waitForObject(names.apollo_lbScreenTitle_QLabel_2), 541, 26, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.apollo_lbName_QLabel), 24, 9, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.pagesWidget_lbHeader_QLabel), 48, 5, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.apollo_lbHeader_QLabel), 60, 10, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.pagesWidget_lbPower_QLabel), 53, 5, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.pagesWidget_lbPulseWidth_QLabel), 158, 41, Qt.NoModifier, Qt.LeftButton)
-   
+
     test.compare(str(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).text), "IMPULZUSOS")
     test.compare(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).visible, True)
     test.log("Add Preset in Pulsed Mode Screen ")

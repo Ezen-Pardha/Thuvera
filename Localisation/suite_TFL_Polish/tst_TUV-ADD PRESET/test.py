@@ -9,20 +9,14 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     open_default_profile_settings()
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 463, 25, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "LLietuvių k\\. (Lithuania)"), 161, 32, Qt.NoModifier, Qt.LeftButton)
-    
-    clickButton(waitForObject(names.apollo_btPresets_QPushButton))
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 467, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Polski (Poland)"), 127, 20, Qt.NoModifier, Qt.LeftButton)
+    clickButton(waitForObject(names.apollo_btPresets_QPushButton)) 
     clickButton(waitForObject(names.frToolbar_tbAddPreset_QToolButton))
-    mouseClick(waitForObject(names.apollo_lbScreenTitle_QLabel_2), 541, 26, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.apollo_lbName_QLabel), 24, 9, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.pagesWidget_lbHeader_QLabel), 48, 5, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.apollo_lbHeader_QLabel), 60, 10, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.pagesWidget_lbPower_QLabel), 53, 5, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.pagesWidget_lbPulseWidth_QLabel), 158, 41, Qt.NoModifier, Qt.LeftButton)
     
-    test.compare(str(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).text), "IMPULSINIS")
+    test.compare(str(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).text), "PULSACYJNY")
     test.compare(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).visible, True)
+    test.compare(str(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).windowIconText), "")
     test.log("Add Preset in Pulsed Mode Screen ")
     clickButton(waitForObject(names.apollo_btCwMode_QToolButton))
     
@@ -67,7 +61,7 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.keyboardFrame_123_Skai_iai_KeyButtonNumSwitch))
+    clickButton(waitForObject(names.keyboardFrame_123_Cyfry_KeyButtonNumSwitch))
     clickButton(waitForObject(names.keyboardFrame_1_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_2_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_3_KeyButtonLetter))
@@ -88,7 +82,7 @@ def main():
     clickButton(waitForObject(names.apollo_btSave_QPushButton))
     clickButton(waitForObject(names.frToolbar_tbAddPreset_QToolButton))
     mouseClick(waitForObject(names.apollo_edName_QLineEdit), 287, 15, Qt.NoModifier, Qt.LeftButton)
-    clickButton(waitForObject(names.keyboardFrame_123_Skai_iai_KeyButtonNumSwitch))
+    clickButton(waitForObject(names.keyboardFrame_123_Cyfry_KeyButtonNumSwitch))
     clickButton(waitForObject(names.keyboardFrame_1_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_2_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_3_KeyButtonLetter))
@@ -113,7 +107,7 @@ def main():
     validate_localization(
     objects=[
         waitForObjectExists(names.warning_TextLabel_QLabel),
-        waitForObjectExists(names.warning_GERAI_QPushButton),
+        waitForObjectExists(names.warning_OK_QPushButton),
         
     ],
     screen_name="ADD PRESET",
@@ -123,7 +117,7 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.warning_GERAI_QPushButton))
+    clickButton(waitForObject(names.warning_OK_QPushButton))
     clickButton(waitForObject(names.apollo_btCancel_QPushButton))
     sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 1067, 20, -120, 0, 2)
     sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 1067, 20, -120, 0, 2)
@@ -136,8 +130,8 @@ def main():
     validate_localization(
         objects=[
             waitForObjectExists(names.apollo_TextLabel_QLabel),
-            waitForObjectExists(names.question_ATSISAKYTI_QPushButton),
-            waitForObjectExists(names.question_GERAI_QPushButton),
+            waitForObjectExists(names.question_ANULUJ_QPushButton),
+            waitForObjectExists(names.question_OK_QPushButton),
             
         ],
         screen_name="ADD PRESET",
@@ -148,4 +142,4 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.question_GERAI_QPushButton))
+    clickButton(waitForObject(names.question_OK_QPushButton))
