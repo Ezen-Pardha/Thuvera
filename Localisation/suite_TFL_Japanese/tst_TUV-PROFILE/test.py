@@ -1,0 +1,163 @@
+# -*- coding: utf-8 -*-
+
+import names
+from squish import *
+from common import *
+def main():
+    clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
+    enterpin()
+    open_default_profile_settings()
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 181, 21, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "日本語 (Japan)"), 201, 40, Qt.NoModifier, Qt.LeftButton)
+    clickButton(waitForObject(names.apollo_btHome_QPushButton))
+    clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
+    validate_localization(
+        objects=[
+            waitForObjectExists(names.question_TextLabel_QLabel),
+            waitForObjectExists(names.question_QPushButton_3),
+            waitForObjectExists(names.question_QPushButton_4)
+        ],
+        screen_name="PROFILE",
+        expected_strings=[
+            "Confirm Exit?",
+            "NO",
+            "YES"
+        ],
+    )
+
+    test.compare(str(waitForObjectExists(names.apollo_TextLabel_QLabel).text), "本当に終了しますか?")
+    if str(waitForObjectExists(names.apollo_TextLabel_QLabel).text) == "本当に終了しますか?": 
+        test.passes("本当に終了しますか? popup is verified")
+    else: test.fail("本当に終了しますか? popup verification failed")
+    clickButton(waitForObject(names.question_QPushButton_3))
+    clickButton(waitForObject(names.frToolbar_tbAddProfile_QToolButton))
+    clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
+    validate_localization(
+        objects=[
+            waitForObjectExists(names.warning_TextLabel_QLabel),
+            waitForObjectExists(names.warning_OK_QPushButton)
+        ],
+        screen_name="PROFILE",
+        expected_strings=[
+            "The minimum profile name length is 1 character",
+            "OK"
+        ],
+    )
+
+    test.compare(str(waitForObjectExists(names.apollo_TextLabel_QLabel).text), "プロファイル名は 1 文字以上にしてください")
+    if str(waitForObjectExists(names.apollo_TextLabel_QLabel).text) == "プロファイル名は 1 文字以上にしてください": 
+        test.passes("プロファイル名は 1 文字以上にしてください warning popup is verified")
+    else: test.fail("プロファイル名は 1 文字以上にしてください warning popup verification failed")
+    clickButton(waitForObject(names.warning_OK_QPushButton))
+    clickButton(waitForObject(names.keyboardFrame_t_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_h_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_u_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_v_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_e_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_r_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_a_KeyButtonLetter))
+    validate_localization(
+        objects=[
+            waitForObjectExists(names.keyboardFrame_Enter_KeyButtonEnter),
+            waitForObjectExists(names.keyboardFrame_CANCEL_KeyButtonCancel)
+        ],
+        screen_name="PROFILE",
+        expected_strings=[
+            "Enter",
+            "Cancel"
+        ],
+    )
+    
+    clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
+    clickButton(waitForObject(names.frToolbar_tbAddProfile_QToolButton))
+    clickButton(waitForObject(names.keyboardFrame_t_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_h_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_u_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_v_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_e_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_r_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_a_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
+    validate_localization(
+        objects=[
+            waitForObjectExists(names.warning_TextLabel_QLabel),
+            waitForObjectExists(names.warning_OK_QPushButton)
+        ],
+        screen_name="PROFILE",
+        expected_strings=[
+            "The profile name \"XXXX\" already exists.",
+            "OK"
+        ],
+    )
+
+    test.compare(str(waitForObjectExists(names.apollo_TextLabel_QLabel).text), "プロファイル名 \"thuvera\"<br>はすでに存在しています。")
+    if str(waitForObjectExists(names.apollo_TextLabel_QLabel).text) == "プロファイル名 \"thuvera\"<br>はすでに存在しています。": 
+        test.passes("プロファイル名 \"thuvera\"<br>はすでに存在しています。 warning popup is verified")
+    else: test.fail("プロファイル名 \"thuvera\"<br>はすでに存在しています。 warning popup verification failed")
+    clickButton(waitForObject(names.warning_OK_QPushButton))
+    clickButton(waitForObject(names.keyboardFrame_a_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_a_KeyButtonLetter))
+    clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
+    clickButton(waitForObject(names.frToolbar_tbEditProfile_QToolButton))
+    validate_localization(
+        objects=[
+            waitForObjectExists(names.apollo_lbModeHelp_QLabel)
+        ],
+        screen_name="PROFILE",
+        expected_strings=[
+            "Select Profile to Rename"
+        ],
+    )
+
+    clickButton(waitForObject(names.frToolbar_tbDeleteProfile_QToolButton))
+    validate_localization(
+        objects=[
+            waitForObjectExists(names.apollo_lbModeHelp_QLabel)
+        ],
+        screen_name="PROFILE",
+        expected_strings=[
+            "Select Profile to Delete"
+        ],
+    )
+
+    clickButton(waitForObject(names.sclProfiles_thuvera_ProfileButton))
+    validate_localization(
+        objects=[
+            waitForObjectExists(names.question_TextLabel_QLabel),
+            waitForObjectExists(names.question_OK_QPushButton),
+            waitForObjectExists(names.question_QPushButton_2)
+        ],
+        screen_name="PROFILE",
+        expected_strings=[
+            "DELETE PROFILE?",
+            "OK",
+            "CANCEL"
+        ],
+    )
+
+    test.compare(str(waitForObjectExists(names.apollo_TextLabel_QLabel).text), "プロファイルを削除しますか?")
+    if str(waitForObjectExists(names.apollo_TextLabel_QLabel).text) == "プロファイルを削除しますか?": 
+        test.passes("プロファイルを削除しますか? popup is verified")
+    else: test.fail("プロファイルを削除しますか? popup verification failed")
+    clickButton(waitForObject(names.question_OK_QPushButton))
+    clickButton(waitForObject(names.frToolbar_tbDeleteProfile_QToolButton))
+    clickButton(waitForObject(names.sclProfiles_thuveraaa_ProfileButton))
+    clickButton(waitForObject(names.question_OK_QPushButton))
+    validate_assistant_label()
+    validate_localization(
+        objects=[
+            waitForObjectExists(names.sclProfiles_ProfileButton),
+        ],
+        screen_name="PROFILE",
+        expected_strings=[
+            "Default",
+        ],
+    )
+    test.compare(str(waitForObjectExists(names.sclProfiles_ProfileButton).text), "デフォルト")
+    if str(waitForObjectExists(names.sclProfiles_ProfileButton).text) == "デフォルト":
+        test.passes("Profile Screen verified")
+    else: test.fail("Profile Screen verification failed")
+   
+        
+
+    
