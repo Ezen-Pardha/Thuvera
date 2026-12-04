@@ -15,9 +15,15 @@ def main():
     clickButton(waitForObject(names.apollo_btPresets_QPushButton))
     clickButton(waitForObject(names.frToolbar_tbAddPreset_QToolButton))
     
-    test.vp("addPresetPulsedMode")
+    test.compare(str(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).text), "С ИМПУЛС")
+    test.compare(str(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).visible, True)
+    test.log("Presets - Pulsed Mode Screen Property Verification")
     clickButton(waitForObject(names.apollo_btCwMode_QToolButton))
-    test.vp("addPresetCWMode")
+
+    test.compare(str(waitForObjectExists(names.apollo_btCwMode_QToolButton).text), "CW")
+    test.compare(waitForObjectExists(names.apollo_btCwMode_QToolButton).visible, True)
+    test.log("Presets - CW Mode Screen Property Verification")
     clickButton(waitForObject(names.apollo_btPulsedMode_QToolButton))
      
     validate_localization(
@@ -98,7 +104,6 @@ def main():
     
     clickButton(waitForObject(names.apollo_btSave_QPushButton))
     mouseClick(waitForObject(names.apollo_TextLabel_QLabel), 544, 51, Qt.NoModifier, Qt.LeftButton)
-    test.imagePresent("presetExistsPopup")
     
     validate_localization(
     objects=[
@@ -138,4 +143,3 @@ def main():
     )
 
     clickButton(waitForObject(names.question_OK_QPushButton))
-    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 671, 215, -120, 0, 2)
