@@ -31,7 +31,7 @@ def main():
             
         ],
 
-        screen_name="Home Screen",
+        screen_name="Top Navigation Bar Screen",
         expected_strings=[
             "DEFAULT",
             "PROFILE",
