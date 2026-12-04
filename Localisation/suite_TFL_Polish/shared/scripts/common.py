@@ -18,7 +18,7 @@ EXCEL_PATH = os.path.abspath(
 )
 
 
-LANGUAGE = "Lithuanian"
+LANGUAGE = "Polish"
 
 
 

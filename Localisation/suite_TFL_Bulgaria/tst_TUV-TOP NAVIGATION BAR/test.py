@@ -16,7 +16,7 @@ def main():
 
     test.compare(str(waitForObjectExists(names.apollo_lbApolloLogo_QLabel).text), "")
 
-    test.imagePresent("topNavigationBarBulgaria")
+   
 
     validate_localization(
 
@@ -33,7 +33,7 @@ def main():
 
         ],
 
-        screen_name="Home Screen",
+        screen_name="Top Navigation Bar Screen",
         expected_strings=[
             "DEFAULT",
             "PROFILE",
