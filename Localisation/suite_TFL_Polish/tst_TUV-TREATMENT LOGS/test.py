@@ -9,13 +9,13 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     open_default_profile_settings()
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 463, 25, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "LLietuvių k\\. (Lithuania)"), 161, 32, Qt.NoModifier, Qt.LeftButton)
-    
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 467, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Polski (Poland)"), 127, 20, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btTreatmentLogs_QPushButton))
  
-    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).text), "GYDYMO ŽURNALAI")
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).text), "DZIENNIKI LECZENIA")
     test.compare(waitForObjectExists(names.apollo_lbHeader_QLabel).visible, True)
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).windowIconText), "")
     test.log("Treatment Logs Screen Verification")
 
     validate_localization(

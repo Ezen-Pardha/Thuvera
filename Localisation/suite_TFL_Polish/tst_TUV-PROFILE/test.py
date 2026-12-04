@@ -10,8 +10,8 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     open_default_profile_settings()
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 463, 25, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "LLietuvių k\\. (Lithuania)"), 161, 32, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 467, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Polski (Poland)"), 127, 20, Qt.NoModifier, Qt.LeftButton)
     
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     
@@ -19,8 +19,8 @@ def main():
         objects=[
 
             waitForObjectExists(names.apollo_TextLabel_QLabel),
-            waitForObjectExists(names.question_TAIP_QPushButton),
-            waitForObjectExists(names.question_NE_QPushButton),
+            waitForObjectExists(names.question_TAK_QPushButton),
+            waitForObjectExists(names.question_NIE_QPushButton),
             
         ],
         screen_name="PROFILE",
@@ -31,12 +31,13 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.question_TAIP_QPushButton))
+    clickButton(waitForObject(names.question_TAK_QPushButton))
     
     validate_assistant_label()
-    
-    test.compare(str(waitForObjectExists(names.sclProfiles_Numatytasis_ProfileButton).text), "Numatytasis")
-    test.compare(waitForObjectExists(names.sclProfiles_Numatytasis_ProfileButton).visible, True)
+   
+    test.compare(str(waitForObjectExists(names.sclProfiles_Domy_lny_ProfileButton).text), "Domyślny")
+    test.compare(waitForObjectExists(names.sclProfiles_Domy_lny_ProfileButton).visible, True)
+    test.compare(str(waitForObjectExists(names.sclProfiles_Domy_lny_ProfileButton).windowIconText), "")
     test.log("Profile Screen Verification")
 
     clickButton(waitForObject(names.frToolbar_tbAddProfile_QToolButton))
@@ -45,7 +46,7 @@ def main():
     validate_localization(
         objects=[
             waitForObjectExists(names.apollo_TextLabel_QLabel),
-            waitForObjectExists(names.warning_GERAI_QPushButton)
+            waitForObjectExists(names.warning_OK_QPushButton)
         ],
         screen_name="PROFILE",
         expected_strings=[
@@ -54,8 +55,8 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.warning_GERAI_QPushButton))
-    clickButton(waitForObject(names.keyboardFrame_123_Skai_iai_KeyButtonNumSwitch))
+    clickButton(waitForObject(names.warning_OK_QPushButton))
+    clickButton(waitForObject(names.keyboardFrame_123_Cyfry_KeyButtonNumSwitch))
     clickButton(waitForObject(names.keyboardFrame_1_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_2_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_3_KeyButtonLetter))
@@ -86,7 +87,7 @@ def main():
     )
 
     clickButton(waitForObject(names.sclProfiles_123_ProfileButton))
-    clickButton(waitForObject(names.keyboardFrame_123_Skai_iai_KeyButtonNumSwitch))
+    clickButton(waitForObject(names.keyboardFrame_123_Cyfry_KeyButtonNumSwitch))
     clickButton(waitForObject(names.keyboardFrame_4_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_5_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
@@ -97,8 +98,8 @@ def main():
     validate_localization(
         objects=[
             waitForObjectExists(names.apollo_TextLabel_QLabel),
-            waitForObjectExists(names.question_ATSISAKYTI_QPushButton),
-            waitForObjectExists(names.question_GERAI_QPushButton),
+            waitForObjectExists(names.question_ANULUJ_QPushButton),
+            waitForObjectExists(names.question_OK_QPushButton),
         ],
         screen_name="PROFILE",
         expected_strings=[
@@ -108,9 +109,9 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.question_ATSISAKYTI_QPushButton))
+    clickButton(waitForObject(names.question_ANULUJ_QPushButton))
     clickButton(waitForObject(names.frToolbar_tbAddProfile_QToolButton))
-    clickButton(waitForObject(names.keyboardFrame_123_Skai_iai_KeyButtonNumSwitch))
+    clickButton(waitForObject(names.keyboardFrame_123_Cyfry_KeyButtonNumSwitch))
     clickButton(waitForObject(names.keyboardFrame_1_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_2_KeyButtonLetter))
     clickButton(waitForObject(names.keyboardFrame_3_KeyButtonLetter))
@@ -121,7 +122,7 @@ def main():
     validate_localization(
         objects=[
             waitForObjectExists(names.warning_TextLabel_QLabel),
-            waitForObjectExists(names.warning_GERAI_QPushButton)
+            waitForObjectExists(names.warning_OK_QPushButton)
         ],
         screen_name="PROFILE",
         expected_strings=[
@@ -130,8 +131,8 @@ def main():
         ],
     )
 
-    clickButton(waitForObject(names.warning_GERAI_QPushButton))
+    clickButton(waitForObject(names.warning_OK_QPushButton))
     clickButton(waitForObject(names.keyboardFrame_Cancel_KeyButtonCancel))
     clickButton(waitForObject(names.frToolbar_tbDeleteProfile_QToolButton))
     clickButton(waitForObject(names.sclProfiles_12345_ProfileButton))
-    clickButton(waitForObject(names.question_GERAI_QPushButton))
+    clickButton(waitForObject(names.question_OK_QPushButton))

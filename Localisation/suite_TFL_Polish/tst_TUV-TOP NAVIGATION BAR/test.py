@@ -9,9 +9,8 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     open_default_profile_settings()
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 463, 25, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "LLietuvių k\\. (Lithuania)"), 161, 32, Qt.NoModifier, Qt.LeftButton)
-    
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 467, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Polski (Poland)"), 127, 20, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btHome_QPushButton))
 
     test.compare(str(waitForObjectExists(names.apollo_wdProfile_QWidget).windowIconText), "")
@@ -32,7 +31,7 @@ def main():
             
         ],
 
-        screen_name="Home Screen",
+        screen_name="Top Navigation Bar Screen",
         expected_strings=[
             "DEFAULT",
             "PROFILE",

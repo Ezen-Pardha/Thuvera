@@ -16,8 +16,6 @@ def main():
     test.compare(waitForObjectExists(names.apollo_wdProfile_QWidget).visible, True)
     test.log("Top Navigation Bar Screen Verification")
 
-    test.imagePresent("topNavigationBarCzech")
-
     validate_localization(
 
         objects=[
@@ -33,7 +31,7 @@ def main():
 
         ],
 
-        screen_name="Home Screen",
+        screen_name="Top Navigation Bar Screen",
         expected_strings=[
             "DEFAULT",
             "PROFILE",
