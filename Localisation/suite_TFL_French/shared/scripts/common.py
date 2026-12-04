@@ -643,7 +643,7 @@ def match_profile_placeholder(actual_text, expected_text):
             "‟": '"',
             "’": "'",
             "‘": "'",
-        
+
         }))
 
         text = re.sub(r"<br\s*/?>", " ", text, flags=re.IGNORECASE)
@@ -665,6 +665,9 @@ def match_profile_placeholder(actual_text, expected_text):
     )
 
     return re.fullmatch(pattern, actual) is not None
+
+
+
 
 
 def validate_aiming_beam_label():
