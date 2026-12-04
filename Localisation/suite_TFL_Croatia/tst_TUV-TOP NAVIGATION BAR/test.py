@@ -38,6 +38,7 @@ def main():
         ],
     )
 
-    if test.imagePresent: 
-        test.passes("TOP NAVIGATION BAR verified")
-    else: test.fail("TOP NAVIGATION BAR verification failed")
+    test.compare(str(waitForObjectExists(names.apollo_lbProfileTitle_QLabel).text), "PROFIL")
+    if str(waitForObjectExists(names.apollo_lbProfileTitle_QLabel).text) == "PROFIL": 
+        test.passes("Top Navigation Bar verified")
+    else: test.fail("Top Navigation Bar verification failed")
