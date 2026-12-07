@@ -160,7 +160,7 @@ def main():
         names.centralWidget_pbEnlarge_QPushButton_3
     ]
 
-<<<<<<< HEAD
+
     for index, button in enumerate(increase_buttons, 1):
 
         current_power = get_power_value()
@@ -250,7 +250,7 @@ def main():
         )
 
     
-=======
+
     for button, count in adjustment_sequence:
         for i in range(count):
             clickButton(waitForObject(button))
@@ -260,4 +260,4 @@ def main():
     mouseClick(waitForObject(names.centralWidget_comboBox_ComboBox), 275, 34, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.apollo_aivComboBoxPopup_QTreeView, "Kidney Dust (High)"), 250, 26, Qt.NoModifier, Qt.LeftButton)
 
->>>>>>> origin/main
+
