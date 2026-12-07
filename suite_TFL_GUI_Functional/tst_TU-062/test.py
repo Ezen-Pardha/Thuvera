@@ -1,8 +1,6 @@
 import names
 from common import *
 
-<<<<<<< HEAD
-
 def main():
 
     enterpin()
@@ -58,7 +56,6 @@ def main():
             "FAIL: Right pedal pulse energy down button is still enabled"
         )
         
-=======
 def set_left_pedal_energy():
     for i in range(6):
         clickButton(waitForObject(names.centralWidget_pbReduce_QPushButton))
@@ -98,4 +95,3 @@ def main():
     clickButton(waitForObject(names.sclProfiles_Default_ProfileButton))
     set_left_pedal_energy()
     set_right_pedal_energy()
->>>>>>> origin/main
