@@ -276,7 +276,6 @@ aivComboBoxPopup_Kidney_Dust_QModelIndex = {"column": 0, "container": apollo_aiv
 aivComboBoxPopup_Kidney_Popcorn_QModelIndex = {"column": 0, "container": apollo_aivComboBoxPopup_QTreeView, "text": "Kidney Popcorn", "type": "QModelIndex"}
 centralWidget_btLongPulse_ButtonWithClickSound = {"container": apollo_centralWidget_QStackedWidget, "name": "btLongPulse", "type": "ButtonWithClickSound", "visible": 1}
 
-<<<<<<< HEAD
 passwordScreen_frPassInput_QFrame = {"container": apollo_PasswordScreen_PasswordScreen, "name": "frPassInput", "type": "QFrame", "visible": 1}
 apollo_stateSwitch_StateSwitch = {"name": "stateSwitch", "type": "StateSwitch", "visible": 1, "window": apollo_MainWindow}
 stateSwitch_lbReady_QLabel = {"container": apollo_stateSwitch_StateSwitch, "name": "lbReady", "type": "QLabel", "visible": 1}
@@ -436,7 +435,6 @@ tvPresets_50_QModelIndex = {"column": 3, "container": apollo_tvPresets_PresetsTa
 tvPresets_1_QModelIndex_4 = {"column": 1, "container": apollo_tvPresets_PresetsTable, "occurrence": 4, "text": 1, "type": "QModelIndex"}
 tvPresets_10_QModelIndex_4 = {"column": 2, "container": apollo_tvPresets_PresetsTable, "occurrence": 2, "text": 10, "type": "QModelIndex"}
 tvPresets_10_QModelIndex_5 = {"column": 3, "container": apollo_tvPresets_PresetsTable, "occurrence": 3, "text": 10, "type": "QModelIndex"}
-=======
 
 serviceModePasswordScreen_pbBackspace_QPushButton = {"container": apollo_ServiceModePasswordScreen_ServiceModePasswordScreen, "name": "pbBackspace", "type": "QPushButton", "visible": 1}
 serviceModePasswordScreen_lbLogo_QLabel = {"container": apollo_ServiceModePasswordScreen_ServiceModePasswordScreen, "name": "lbLogo", "type": "QLabel", "visible": 1}
@@ -592,4 +590,5 @@ keyboardFrame_KeyButton_2 = {"container": apollo_keyboardFrame_QFrame_2, "text":
 keyboardFrame_Enter_KeyButtonEnter_2 = {"container": apollo_keyboardFrame_QFrame_2, "text": "Enter", "type": "KeyButtonEnter", "unnamed": 1, "visible": 1}
 frmHeader_cbSelectAll_QCheckBox = {"container": apollo_frmHeader_QFrame, "name": "cbSelectAll", "type": "QCheckBox", "visible": 1}
 apollo_pbDownload_QPushButton = {"name": "pbDownload", "type": "QPushButton", "visible": 1, "window": apollo_MainWindow}
->>>>>>> origin/main
+
+
