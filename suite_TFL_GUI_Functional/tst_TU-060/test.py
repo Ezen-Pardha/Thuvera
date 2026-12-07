@@ -4,8 +4,6 @@
 import names
 from common import *
 
-
-<<<<<<< HEAD
 def main():
 
     enterpin()
@@ -49,7 +47,7 @@ def main():
         test.passes("PASS: Right pedal frequency down button is disabled at 1 Hz")
     else:
         test.fail("FAIL: Right pedal frequency down button is still enabled")
-=======
+
 def set_left_frequency_to_1hz():
     for i in range(16):
         clickButton(waitForObject(names.centralWidget_pbReduce_QPushButton_2))
@@ -92,6 +90,3 @@ def main():
     set_left_frequency_to_1hz()
     set_right_frequency_to_1hz()
     
-    
-    
->>>>>>> origin/main
