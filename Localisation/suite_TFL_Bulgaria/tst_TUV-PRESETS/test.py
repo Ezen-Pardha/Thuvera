@@ -13,7 +13,10 @@ def main():
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Български (Bulgaria)"), 130, 25, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btPresets_QPushButton))
 
-    test.vp("presetsScreen")
+    test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).text), "ПРЕДВАРИТЕЛНИ НАСТРОЙКИ")
+    test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).visible, True)
+    test.log("Presets Screen Verification")
 
     validate_localization(
         objects=[
