@@ -309,10 +309,10 @@ def main():
         ],
     )
     
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Bladder_Fragmentation_QModelIndex).backgroundColor, "#FFD69B55")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Bladder_Fragmentation_QModelIndex).text, "Bladder Fragmentation")
-    if (waitForObjectExists(names.aivComboBoxPopup_Bladder_Fragmentation_QModelIndex).backgroundColor == "#FFD69B55" 
-        and str(waitForObjectExists(names.aivComboBoxPopup_Bladder_Fragmentation_QModelIndex).text) == "Bladder Fragmentation"): 
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Bl_refragmentering_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Bl_refragmentering_QModelIndex).text, "Bladder Fragmentation")
+    if (waitForObjectExists(names.aivComboBoxPopup_Bl_refragmentering_QModelIndex).backgroundColor == "#FFD69B55" 
+        and str(waitForObjectExists(names.aivComboBoxPopup_Bl_refragmentering_QModelIndex).text) == "Bladder Fragmentation"): 
         test.passes("Lithotripsy Bladder Adv Screen verified")
     else: test.fail("Lithotripsy Bladder Adv Screen verification failed")
     
