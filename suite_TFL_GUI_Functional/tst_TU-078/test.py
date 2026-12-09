@@ -14,11 +14,7 @@ def verify_reduce_profile_mode():
         waitForObject(names.frWizardPlace_ADVANCE_WizardApplyButton)
     )
     mouseClick(
-        waitForObject(names.apollo_wdProfile_QWidget),
-        538, 53,
-        Qt.NoModifier,
-        Qt.LeftButton
-    )
+        waitForObject(names.apollo_wdProfile_QWidget))
     for i in range(6):
         clickButton(
             waitForObject(names.centralWidget_pbReduce_QPushButton)
@@ -48,7 +44,10 @@ def verify_reduce_profile_mode():
     test.imagePresent("Exit_mode")
 
     clickButton(waitForObject(names.apollo_YES_QPushButton))
-    test.imagePresent("custom_widget",{"occurrence": 2})
+
+    test.compare(str(waitForObjectExists(names.centralWidget_comboBox_ComboBox).objectName), "comboBox")
+    test.compare(str(waitForObjectExists(names.centralWidget_comboBox_ComboBox_2).objectName), "comboBox")
+
     clickButton(
         waitForObject(names.apollo_btExitProfile_QPushButton)
     )
@@ -102,7 +101,10 @@ def verify_ureter_medium_profile():
     clickButton(
         waitForObject(names.apollo_YES_QPushButton)
     )
-    test.imagePresent("custom_widget",{"occurrence": 2})
+
+    test.compare(str(waitForObjectExists(names.centralWidget_comboBox_ComboBox).objectName), "comboBox")
+    test.compare(str(waitForObjectExists(names.centralWidget_comboBox_ComboBox_2).objectName), "comboBox")
+
 
 def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))

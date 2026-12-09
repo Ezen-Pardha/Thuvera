@@ -4,26 +4,26 @@ from common import *
 
 def verify_profile_dropdowns():
     clickButton(waitForObject(names.frWizardPlace_ADVANCE_WizardApplyButton))
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel),
-               34, 27, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel))
 
     test.log("LEFT dropdown opened.")
-    test.imagePresent("TU_076_left")
 
-    mouseClick(waitForObject(names.apollo_frmComboBoxShadow_QFrame),
-               665, 158, Qt.NoModifier, Qt.LeftButton)
+    test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).enabled, True)
+    test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).objectName), "frmComboBoxHeader")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).displayText, "Vaporize")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).text, "Vaporize")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel))
 
-    test.log("LEFT dropdown was closed.")
-    mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel_2),
-               53, 37, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel_2))
+    test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).enabled, True)
+    test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).objectName), "frmComboBoxHeader")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).displayText, "Vaporize")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).text, "Vaporize")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel))
 
-    test.log("RIGHT dropdown opened.")
-    test.imagePresent("TU_076_Right")
 
-    mouseClick(waitForObject(names.apollo_frmComboBoxShadow_QFrame),
-               676, 118, Qt.NoModifier, Qt.LeftButton)
-
-    test.log("RIGHT dropdown was closed.")
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
 
     mouseClick(waitForObject(names.apollo_Question_MessageBox),

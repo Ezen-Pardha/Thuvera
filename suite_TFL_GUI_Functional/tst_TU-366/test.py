@@ -90,7 +90,7 @@ def edit_profile(profile_name):
         clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
 
         clickButton(waitForObject(names.warning_OK_QPushButton))
-
+        snooze(2)
         clickButton(waitForObject(names.keyboardFrame_Cancel_KeyButtonCancel))
 
         test.passes(
@@ -173,8 +173,13 @@ def main():
     create_profile("gemini")
     create_blank_profile()
     edit_profile("thuvera")
+    snooze(2)
     clickButton(waitForObject(names.frToolbar_tbDeleteProfile_QToolButton))
+    snooze(2)
     clickButton(waitForObject(names.sclProfiles_thuvera_ProfileButton))
+    snooze(2)
     clickButton(waitForObject(names.frToolbar_tbDeleteProfile_QToolButton))
+    snooze(2)
     clickButton(waitForObject(names.sclProfiles_gemini_ProfileButton))
+    snooze(2)
     clickButton(waitForObject(names.question_OK_QPushButton))

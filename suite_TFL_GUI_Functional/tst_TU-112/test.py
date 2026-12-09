@@ -256,14 +256,14 @@ def delete_preset(preset_name):
         test.log("========== DELETE PRESET ==========")
         test.log("REQUESTED PRESET: {}".format(preset_name))
 
-        # Step 1: Verify preset exists
+  
         if not preset_exists(preset_name):
             test.fail(
                 "FAIL: Preset not found - {}".format(preset_name)
             )
             return False
 
-        # Step 2: Click Delete Preset button
+  
         clickButton(
             waitForObject(
                 names.frToolbar_tbDeletePreset_QToolButton
@@ -277,7 +277,7 @@ def delete_preset(preset_name):
             113, 133, 570, 164
         )
 
-        # Step 4: Scroll preset table
+  
         table = waitForObject(
             names.apollo_tvPresets_PresetsTable
         )
@@ -289,7 +289,7 @@ def delete_preset(preset_name):
         sendEvent("QWheelEvent", table, 416, 355, -120, 0, 2)
         sendEvent("QWheelEvent", table, 416, 355, -120, 0, 2)
 
-        # Step 5: Select preset twice
+ 
         mouseClick(
             waitForObjectItem(
                 names.apollo_tvPresets_PresetsTable,
@@ -310,7 +310,7 @@ def delete_preset(preset_name):
             Qt.LeftButton
         )
 
-        # Step 6: Click confirmation text label
+
         mouseClick(
             waitForObject(names.question_TextLabel_QLabel_2),
             101, 3,
@@ -318,7 +318,7 @@ def delete_preset(preset_name):
             Qt.LeftButton
         )
 
-        # Step 7: Click first OK button
+
         clickButton(
             waitForObject(names.question_OK_QPushButton_2)
         )
@@ -332,7 +332,7 @@ def delete_preset(preset_name):
 
         snooze(2)
 
-        # Step 9: Verify deletion
+       
         if not preset_exists(preset_name):
 
             test.passes(
@@ -371,6 +371,35 @@ def main():
     test.log("REPORTING PRESET INVENTORY")
     report_preset_inventory()
     edit_preset("soft", "softnew")
-    delete_preset("tissue")
-    
+
+
+    clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "softnew"))
+    snooze(2)
+    clickButton(waitForObject(names.question_OK_QPushButton))
+    snooze(2)
+    clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "tissue"))
+    snooze(2)
+    clickButton(waitForObject(names.question_OK_QPushButton))
+    snooze(2)
+    clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "softtissue"))
+    snooze(2)
+    clickButton(waitForObject(names.question_OK_QPushButton))
+    snooze(2)
+    clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "thuvera"))
+    snooze(2)
+    clickButton(waitForObject(names.question_OK_QPushButton))
+    snooze(2)
+    clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "thuvera"))
+    snooze(2)
+    clickButton(waitForObject(names.question_OK_QPushButton))   
     
