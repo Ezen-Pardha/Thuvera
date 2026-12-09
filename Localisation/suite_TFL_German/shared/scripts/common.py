@@ -3,6 +3,7 @@ import re
 import os
 import names
 import unicodedata
+
 from squish import *
 
 SUITE_DIR = os.path.dirname(
@@ -50,15 +51,21 @@ def get_text_lines(obj):
     lines = []
 
     try:
+
         if not obj.visible:
             return lines
+
     except:
+
         pass
 
+
     try:
+
         text = str(obj.text).strip()
 
         if text:
+
             text = re.sub(
                 r"<br\s*/?>",
                 "\n",
@@ -73,46 +80,56 @@ def get_text_lines(obj):
             )
 
             for line in text.splitlines():
-                line = " ".join(line.split()).strip()
+
+                line = " ".join(
+                    line.split()
+                ).strip()
 
                 if line:
                     lines.append(line)
 
     except:
+
         pass
 
-    # READ PLACEHOLDER TEXT
-    try:
-        placeholder = str(obj.placeholderText).strip()
-
-        if placeholder:
-            placeholder = re.sub(r"<[^>]+>", "", placeholder)
-            placeholder = " ".join(placeholder.split()).strip()
-
-            if placeholder:
-                lines.append(placeholder)
-
-    except:
-        pass
 
     try:
+
         title = str(obj.title).strip()
 
         if title:
-            title = re.sub(r"<[^>]+>", "", title)
-            title = " ".join(title.split()).strip()
+
+            title = re.sub(
+                r"<[^>]+>",
+                "",
+                title
+            )
+
+            title = " ".join(
+                title.split()
+            ).strip()
 
             if title:
                 lines.append(title)
 
     except:
+
         pass
 
+
+
     try:
+
         for child in object.children(obj):
-            lines.extend(get_text_lines(child))
+
+            lines.extend(
+                get_text_lines(child)
+            )
+
     except:
+
         pass
+
 
     return lines
 
@@ -312,7 +329,7 @@ def verify_strings(
     for expected_english in expected_english_strings:
 
         excel_item = None
-
+        
         for item in excel_strings:
 
             if (
@@ -359,41 +376,35 @@ def verify_strings(
         for actual_normalized, actual_text in normalized_runtime:
 
             if "XXXX" in str(expected_localized):
-
-                test.log("ACTUAL UI TEXT: " + repr(actual_text))
-                test.log("EXPECTED EXCEL TEXT: " + repr(expected_localized))
-
-                dynamic_result = match_profile_placeholder(
+        
+                if match_profile_placeholder(
                     actual_text,
                     expected_localized
-                )
-
-                test.log("DYNAMIC MATCH RESULT: " + str(dynamic_result))
-
-                if dynamic_result:
+                ):
                     matched = True
-                    test.log("PASS: Dynamic localized string matched")
+        
+                    test.log(
+                        "PASS: Dynamic placeholder matched -> "
+                        + repr(actual_text)
+                    )
                     break
-
+        
             else:
-
-                # Existing static string validation
+        
                 if actual_normalized == expected_normalized:
                     matched = True
                     break
-
+        
                 elif (
                     len(expected_normalized) >= 4
                     and expected_normalized in actual_normalized
                 ):
                     matched = True
                     break
-
-            # Check untranslated English string
+        
             if actual_normalized == excel_item["normalized_english"]:
                 untranslated = True
-
-
+  
 
             if actual_normalized == expected_normalized:
 
@@ -474,7 +485,6 @@ def verify_strings(
 
             fail_count += 1
 
-    print("--------------------------------------------------")
 
     print(
         screen_name
@@ -484,7 +494,6 @@ def verify_strings(
         + str(fail_count)
     )
 
-    print("--------------------------------------------------")
 
 
     if fail_count == 0 and pass_count > 0:
@@ -519,223 +528,124 @@ def validate_localization(
         excel_strings=excel_strings,
         expected_english_strings=expected_strings
     )
-
-
-def normalize_dynamic(text):
-
-    if text is None:
-        return ""
-
-    text = normalize(text)
-
-    # Standardize different quotation marks
-    quote_map = {
-        "„": '"',
-        "“": '"',
-        "”": '"',
-        "‟": '"',
-        "«": '"',
-        "»": '"',
-    }
-
-    text = text.translate(str.maketrans(quote_map))
-
-    # Replace the complete quoted dynamic value,
-    # regardless of its position in the sentence.
-    text = re.sub(
-        r'"[^"]*"',
-        '"xxxx"',
-        text
-    )
-
-    return " ".join(text.split()).strip()
-
-
-def validate_dynamic_localization(
-        objects,
-        screen_name,
-        expected_strings,
-        language=LANGUAGE,
-        excel_path=EXCEL_PATH):
-
-    excel_strings = load_localized_strings(
-        language=language,
-        excel_path=excel_path
-    )
-
-    runtime_candidates = []
-
-    for obj in objects:
-
-        runtime_candidates.extend(
-            get_all_text_combinations(obj)
-        )
-
-    normalized_runtime = []
-
-    for actual_text in runtime_candidates:
-
-        normalized_runtime.append(
-            normalize_dynamic(actual_text)
-        )
-
-    pass_count = 0
-    fail_count = 0
-
-    for expected_english in expected_strings:
-
-        excel_item = None
-
-        for item in excel_strings:
-
-            if (
-                normalize(item["english"])
-                == normalize(expected_english)
-            ):
-
-                excel_item = item
-                break
-
-        if excel_item is None:
-
-            message = (
-                "English string not found in Excel -> "
-                + expected_english
-            )
-
-            test.fail(message)
-            fail_count += 1
-            continue
-
-        expected_localized = normalize_dynamic(
-            excel_item["localized"]
-        )
-
-        if expected_localized in normalized_runtime:
-
-            test.passes(
-                "PASS: "
-                + expected_english
-                + " -> "
-                + excel_item["localized"]
-            )
-
-            pass_count += 1
-
-        else:
-
-            print("DYNAMIC STRING DEBUG:")
-            print("Expected:", repr(expected_localized))
-
-            for actual_text in normalized_runtime:
-                print("Actual:", repr(actual_text))
-
-            message = (
-                "FAIL: Expected "
-                + excel_item["localized"]
-                + " but matching popup text was not found on "
-                + screen_name
-            )
-
-            test.fail(message)
-            fail_count += 1
-
-    print(
-        screen_name
-        + " Dynamic Localization Result: PASS = "
-        + str(pass_count)
-        + ", FAIL = "
-        + str(fail_count)
-    )
-
-    if fail_count == 0 and pass_count > 0:
-
-        test.passes(
-            screen_name + " DYNAMIC LOCALIZATION PASSED"
-        )
-
-    else:
-
-        test.fail(
-            screen_name + " DYNAMIC LOCALIZATION FAILED"
-        )
-
-
+    
+    
 def enterpin():
     """Login to the application by accepting the popup and entering PIN 0000."""
     for i in range(4):
             clickButton(waitForObject(names.wdKeypad_pushButton_0_QPushButton, 20000))
-
+    
     test.passes("PASS: PIN 0000 entered")
-
+    
 def open_default_profile_presets():
     """Select Default Profile and open Presets."""
-
+ 
     try:
         clickButton(waitForObject(
             names.sclProfiles_Default_ProfileButton, 20000))
         test.passes("PASS: Default Profile selected")
-
+ 
         clickButton(waitForObject(
             names.apollo_btPresets_QPushButton, 20000))
         test.passes("PASS: Presets screen opened")
-
+ 
     except Exception as error:
         test.fail("FAIL: Open Default Profile Presets - {}".format(error))
         raise
-
-
+  
+    
 def open_default_profile_treatment_logs():
     """Select Default Profile and open Treatment Logs."""
-
+ 
     try:
         clickButton(waitForObject(
             names.sclProfiles_Default_ProfileButton, 20000))
         test.passes("PASS: Default Profile selected")
-
+ 
         clickButton(waitForObject(
             names.apollo_btTreatmentLogs_QPushButton, 20000))
         test.passes("PASS: Treatment Logs screen opened")
-
+ 
     except Exception as error:
         test.fail("FAIL: Open Default Profile Treatment Logs - {}".format(error))
         raise
-
-
+    
+ 
 def open_default_profile_settings():
     """Select Default Profile and open Settings."""
-
+ 
     try:
         clickButton(waitForObject(
             names.sclProfiles_Default_ProfileButton, 20000))
         test.passes("PASS: Default Profile selected")
-
+ 
         clickButton(waitForObject(
             names.apollo_btSettings_QPushButton, 20000))
         test.passes("PASS: Settings screen opened")
-
+ 
     except Exception as error:
         test.fail("FAIL: Open Default Profile Settings - {}".format(error))
-        raise
+        raise    
+    
+    
+def get_text_lines(obj):
+    lines = []
+
+    try:
+        if not obj.visible:
+            return lines
+    except:
+        pass
+
+    try:
+        text = str(obj.text).strip()
+        if text:
+            lines.append(text)
+    except:
+        pass
+
+    # READ PLACEHOLDER TEXT
+    try:
+        placeholder = str(obj.placeholderText).strip()
+        if placeholder:
+            lines.append(placeholder)
+    except:
+        pass
+
+    try:
+        title = str(obj.title).strip()
+        if title:
+            lines.append(title)
+    except:
+        pass
+
+    try:
+        for child in object.children(obj):
+            lines.extend(get_text_lines(child))
+    except:
+        pass
+
+    return lines
+
+
 def match_profile_placeholder(actual_text, expected_text):
 
     def clean_text(text):
         text = unicodedata.normalize("NFKC", str(text))
 
-        # Ignore case differences
         text = text.casefold()
 
-        # Standardize quotation marks
+        # remove all quote-style characters so quoted and unquoted forms match
+        text = re.sub(r'[„”“‟"«»「」『』‹›‚]', "", text)
+
         text = text.translate(str.maketrans({
-            "„": '"',
-            "”": '"',
-            "“": '"',
-            "‟": '"',
             "’": "'",
             "‘": "'"
         }))
 
-        # Standardize whitespace and line breaks
+        # remove zero-width / invisible characters
+        text = re.sub(r"[\u200b\u200c\u200d\u2060\ufeff]", "", text)
+
         text = re.sub(r"<br\s*/?>", " ", text, flags=re.IGNORECASE)
         text = re.sub(r"\s+", " ", text).strip()
 
@@ -754,30 +664,29 @@ def match_profile_placeholder(actual_text, expected_text):
         r".+?"
     )
 
-    return re.fullmatch(pattern, actual) is not None
-
+    return re.fullmatch(pattern, actual, flags=re.DOTALL) is not None
 
 def validate_aiming_beam_label():
-
+ 
     from openpyxl import load_workbook
-
+ 
     english_text = "AIMING BEAM"
-
+ 
     workbook = load_workbook(
         EXCEL_PATH,
         read_only=True,
         data_only=True
     )
-
+ 
     try:
         sheet = workbook["GUI Strings"]
-
+ 
         language_column = None
-
+ 
         for column in range(1, sheet.max_column + 1):
-
+ 
             language_name = sheet.cell(row=1, column=column).value
-
+ 
             if (
                 language_name
                 and str(language_name).strip().casefold()
@@ -785,19 +694,19 @@ def validate_aiming_beam_label():
             ):
                 language_column = column
                 break
-
+ 
         if language_column is None:
             test.fail(
                 "Language '{}' not found in Excel.".format(LANGUAGE)
             )
             return
-
+ 
         expected_text = None
-
+ 
         for row in range(2, sheet.max_row + 1):
-
+ 
             english_value = sheet.cell(row=row, column=1).value
-
+ 
             if (
                 english_value
                 and str(english_value).strip().casefold()
@@ -808,7 +717,7 @@ def validate_aiming_beam_label():
                     column=language_column
                 ).value
                 break
-
+ 
         if expected_text is None or not str(expected_text).strip():
             test.fail(
                 "'{}' translation not found in Excel for language '{}'.".format(
@@ -817,27 +726,27 @@ def validate_aiming_beam_label():
                 )
             )
             return
-
+ 
         expected_text = str(expected_text).strip()
-
+ 
     finally:
         workbook.close()
-
+ 
     aiming_beam_label = waitForObject({
         "name": "lbAimingBeam",
         "type": "QLabel"
     })
-
+ 
     actual_text = str(aiming_beam_label.text).strip()
-
+ 
     if normalize(actual_text) == normalize(expected_text):
-
+ 
         test.passes(
             english_text + " -> " + expected_text
         )
-
+ 
     else:
-
+ 
         test.fail(
             "FAIL: "
             + english_text
@@ -846,7 +755,9 @@ def validate_aiming_beam_label():
             + " | Actual UI text: "
             + actual_text
         )
-
+        
+        
+        
 def validate_assistant_label():
 
     from openpyxl import load_workbook
@@ -935,4 +846,5 @@ def validate_assistant_label():
             + " | Actual UI text: "
             + actual_text
         )
+
 

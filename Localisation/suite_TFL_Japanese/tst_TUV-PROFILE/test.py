@@ -89,7 +89,7 @@ def main():
             "OK"
         ],
     )
-
+    
     test.compare(str(waitForObjectExists(names.apollo_TextLabel_QLabel).text), "プロファイル名 \"thuvera\"<br>はすでに存在しています。")
     if str(waitForObjectExists(names.apollo_TextLabel_QLabel).text) == "プロファイル名 \"thuvera\"<br>はすでに存在しています。": 
         test.passes("プロファイル名 \"thuvera\"<br>はすでに存在しています。 warning popup is verified")

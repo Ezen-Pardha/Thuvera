@@ -372,7 +372,7 @@ def verify_strings(
         untranslated = False
 
 
-      
+
         for actual_normalized, actual_text in normalized_runtime:
 
             if "XXXX" in str(expected_localized):
@@ -404,8 +404,6 @@ def verify_strings(
         
             if actual_normalized == excel_item["normalized_english"]:
                 untranslated = True
-
-
   
 
             if actual_normalized == expected_normalized:
@@ -487,6 +485,7 @@ def verify_strings(
 
             fail_count += 1
 
+
     print(
         screen_name
         + " Localization Result: PASS = "
@@ -494,6 +493,7 @@ def verify_strings(
         + ", FAIL = "
         + str(fail_count)
     )
+
 
 
     if fail_count == 0 and pass_count > 0:
@@ -628,7 +628,6 @@ def get_text_lines(obj):
     return lines
 
 
-
 def match_profile_placeholder(actual_text, expected_text):
 
     def clean_text(text):
@@ -636,14 +635,16 @@ def match_profile_placeholder(actual_text, expected_text):
 
         text = text.casefold()
 
+        # remove all quote-style characters so quoted and unquoted forms match
+        text = re.sub(r'[„”“‟"«»「」『』‹›‚]', "", text)
+
         text = text.translate(str.maketrans({
-            "„": '"',
-            "”": '"',
-            "“": '"',
-            "‟": '"',
             "’": "'",
             "‘": "'"
         }))
+
+        # remove zero-width / invisible characters
+        text = re.sub(r"[\u200b\u200c\u200d\u2060\ufeff]", "", text)
 
         text = re.sub(r"<br\s*/?>", " ", text, flags=re.IGNORECASE)
         text = re.sub(r"\s+", " ", text).strip()
@@ -663,8 +664,7 @@ def match_profile_placeholder(actual_text, expected_text):
         r".+?"
     )
 
-    return re.fullmatch(pattern, actual) is not None
-
+    return re.fullmatch(pattern, actual, flags=re.DOTALL) is not None
 
 def validate_aiming_beam_label():
  
@@ -757,6 +757,7 @@ def validate_aiming_beam_label():
         )
         
         
+        
 def validate_assistant_label():
 
     from openpyxl import load_workbook
@@ -845,3 +846,5 @@ def validate_assistant_label():
             + " | Actual UI text: "
             + actual_text
         )
+
+

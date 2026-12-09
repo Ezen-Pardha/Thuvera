@@ -345,3 +345,4 @@ centralWidget_sldVolume_QSlider = {"container": apollo_centralWidget_QFrame, "na
 apollo_NE_QPushButton = {"text": "NE", "type": "QPushButton", "unnamed": 1, "visible": 1, "window": apollo_MainWindow}
 apollo_DA_QPushButton = {"text": "DA", "type": "QPushButton", "unnamed": 1, "visible": 1, "window": apollo_MainWindow}
 centralWidget_wdSlider_Slider = {"container": apollo_centralWidget_QStackedWidget, "name": "wdSlider", "type": "Slider", "visible": 1}
+centralWidget_wdLeftPedal_PedalSettingsWidget = {"container": apollo_centralWidget_QStackedWidget, "name": "wdLeftPedal", "type": "PedalSettingsWidget", "visible": 1}

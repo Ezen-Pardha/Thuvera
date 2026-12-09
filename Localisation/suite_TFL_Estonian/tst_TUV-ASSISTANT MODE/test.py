@@ -154,8 +154,8 @@ def main():
         ],
     )
 
-    test.compare(str(waitForObjectExists(names.frWizardPlace_Enukleatsioon_V_ike_v_imsus_WizardButton).text), "Enukleatsioon|V_ike v_imsus")
-    if str(waitForObjectExists(names.frWizardPlace_Enukleatsioon_V_ike_v_imsus_WizardButton).text) == "Enukleatsioon|V_ike v_imsus": 
+    test.compare(str(waitForObjectExists(names.frWizardPlace_Enukleatsioon_V_ike_v_imsus_WizardButton).text), "Enukleatsioon|Väike võimsus")
+    if str(waitForObjectExists(names.frWizardPlace_Enukleatsioon_V_ike_v_imsus_WizardButton).text) == "Enukleatsioon|Väike võimsus": 
         test.passes("Assistant BPH Screen verified")
     else: test.fail("Assistant BPH Screen verification failed")
     clickButton(waitForObject(names.frWizardPlace_EDASI_WizardApplyButton))
@@ -235,7 +235,13 @@ def main():
         ],
     )
     
-    test.vp("Verifying BPH Advanced")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Enukleatsioon_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Enukleatsioon_QModelIndex).text, "Enukleatsioon")
+    if (waitForObjectExists(names.aivComboBoxPopup_Enukleatsioon_QModelIndex).backgroundColor == "#FFD69B55" 
+        and str(waitForObjectExists(names.aivComboBoxPopup_Enukleatsioon_QModelIndex).text) == "Enukleatsioon"): 
+        test.passes("BPH Adv Screen verified")
+    else: test.fail("BPH Adv Screen verification failed")
+    
     mouseClick(waitForObject(names.apollo_frmComboBoxHeader_ComboBoxTwin), 289, 25, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JAH_QPushButton))
@@ -256,7 +262,13 @@ def main():
         ],
     )
 
-    test.vp("Verifying Lithotripsy Kidney Adv")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Neerukivi_fragment_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Neerukivi_fragment_QModelIndex).text, "Neerukivi fragment")
+    if (waitForObjectExists(names.aivComboBoxPopup_Neerukivi_fragment_QModelIndex).backgroundColor == "#FFD69B55" 
+        and str(waitForObjectExists(names.aivComboBoxPopup_Neerukivi_fragment_QModelIndex).text) == "Neerukivi fragment"): 
+        test.passes("Lithotripsy Kidney Adv Screen verified")
+    else: test.fail("Lithotripsy Kidney Adv Screen verification failed")
+    
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 10, 29, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JAH_QPushButton))
@@ -277,7 +289,13 @@ def main():
         ],
     )
 
-    test.vp("Verifying Lithotripsy Ureter Adv")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Kusejuha_fragment_QModelIndex_2).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Kusejuha_fragment_QModelIndex_2).text, "Kusejuha fragment")
+    if (waitForObjectExists(names.aivComboBoxPopup_Kusejuha_fragment_QModelIndex_2).backgroundColor == "#FFD69B55" 
+        and str(waitForObjectExists(names.aivComboBoxPopup_Kusejuha_fragment_QModelIndex_2).text) == "Kusejuha fragment"): 
+        test.passes("Lithotripsy Ureter Adv Screen verified")
+    else: test.fail("Lithotripsy Ureter Adv Screen verification failed")
+    
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 33, 29, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JAH_QPushButton))
@@ -296,7 +314,13 @@ def main():
         ],
     )
     
-    test.vp("Verifying Lithotripsy Bladder Adv")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Kusep_ie_killustumine_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Kusep_ie_killustumine_QModelIndex).text, "Kusepõie killustumine")
+    if (waitForObjectExists(names.aivComboBoxPopup_Kusep_ie_killustumine_QModelIndex).backgroundColor == "#FFD69B55" 
+        and str(waitForObjectExists(names.aivComboBoxPopup_Kusep_ie_killustumine_QModelIndex).text) == "Kusepõie killustumine"): 
+        test.passes("Lithotripsy Bladder Adv Screen verified")
+    else: test.fail("Lithotripsy Bladder Adv Screen verification failed")
+    
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 20, 18, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JAH_QPushButton))
@@ -317,7 +341,13 @@ def main():
         ],
     )
 
-    test.vp("Verifying Soft Tissue Vaporize Adv")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Aurustamine_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Aurustamine_QModelIndex).text, "Aurustamine")
+    if (waitForObjectExists(names.aivComboBoxPopup_Aurustamine_QModelIndex).backgroundColor == "#FFD69B55" 
+        and str(waitForObjectExists(names.aivComboBoxPopup_Aurustamine_QModelIndex).text) == "Aurustamine"): 
+        test.passes("Soft Tissue Vaporize Adv Screen verified")
+    else: test.fail("Soft Tissue Vaporize Adv Screen verification failed")
+    
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 35, 24, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JAH_QPushButton))
@@ -336,7 +366,13 @@ def main():
         ],
     )
     
-    test.vp("Verifying Soft Tissue Tumor Adv")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Kasvaja_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Kasvaja_QModelIndex).text, "Kasvaja")
+    if (waitForObjectExists(names.aivComboBoxPopup_Kasvaja_QModelIndex).backgroundColor == "#FFD69B55" 
+        and str(waitForObjectExists(names.aivComboBoxPopup_Kasvaja_QModelIndex).text) == "Kasvaja"): 
+        test.passes("Soft Tissue Tumor Adv Screen verified")
+    else: test.fail("Soft Tissue Tumor Adv Screen verification failed")
+    
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 26, 11, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JAH_QPushButton))
@@ -355,7 +391,13 @@ def main():
         ],
     )
 
-    test.vp("Verifying Soft Tissue Incision Adv")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Sissel_ige_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Sissel_ige_QModelIndex).text, "Sisselõige")
+    if (waitForObjectExists(names.aivComboBoxPopup_Sissel_ige_QModelIndex).backgroundColor == "#FFD69B55" 
+        and str(waitForObjectExists(names.aivComboBoxPopup_Sissel_ige_QModelIndex).text) == "Sisselõige"): 
+        test.passes("Soft Tissue Incision Adv Screen verified")
+    else: test.fail("Soft Tissue Incision Adv Screen verification failed")
+    
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 8, 32, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JAH_QPushButton))

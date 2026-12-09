@@ -283,3 +283,4 @@ frWizardPlace_VRSTA_LIJE_ENJA_WizardTitle = {"container": apollo_frWizardPlace_W
 frWizardPlace_Litotripsija_WizardButton = {"container": apollo_frWizardPlace_WizardWidget, "text": "Litotripsija", "type": "WizardButton", "unnamed": 1, "visible": 1}
 frWizardPlace_Meko_tkivo_WizardButton = {"container": apollo_frWizardPlace_WizardWidget, "text": "Meko tkivo", "type": "WizardButton", "unnamed": 1, "visible": 1}
 frWizardPlace_LIJEVA_PAPU_ICA_DESNA_PAPU_ICA_WizardTitle = {"container": apollo_frWizardPlace_WizardWidget, "text": "LIJEVA PAPUČICA|DESNA PAPUČICA", "type": "WizardTitle", "unnamed": 1, "visible": 1}
+centralWidget_slPulseWidth_PulseWidthSelector = {"container": apollo_centralWidget_QStackedWidget, "name": "slPulseWidth", "type": "PulseWidthSelector", "visible": 1}
