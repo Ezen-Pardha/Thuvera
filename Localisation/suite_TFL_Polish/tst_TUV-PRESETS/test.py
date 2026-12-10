@@ -9,38 +9,39 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     open_default_profile_settings()
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 463, 25, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "LLietuvių k\\. (Lithuania)"), 161, 32, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 467, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Polski (Poland)"), 127, 20, Qt.NoModifier, Qt.LeftButton)
     
     clickButton(waitForObject(names.apollo_btPresets_QPushButton))
-    
-    test.compare(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).visible, True)
-    test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).text), "IŠANKSTINĖS NUOSTATOS")
 
+    test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).text), "UST. WSTĘPNE")
+    test.compare(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).visible, True)
+    test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).windowIconText), "")
     test.log("Presets Screen Verification")
+    
     validate_localization(
         objects=[
  
             waitForObject(names.apollo_lbScreenTitle_QLabel),
-            waitForObject(names.i_ANKSTIN_S_NUOSTATOS_VARDAS_HeaderViewItem),
-            waitForObject(names.eNERGIJA_HeaderViewItem),
-            waitForObject(names.dA_NIS_HeaderViewItem),
-            waitForObject(names.gALIA_HeaderViewItem),
-            waitForObject(names.iMPULSO_PLOTIS_HeaderViewItem),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Inkstų dulkės (didelė)"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Inkstų dulkės (maža)"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Smulkūs inkstų akmenys"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Inkstų fragmentai (didelė)"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Inkstų fragmentai (maža)"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Šlapimtakis (fragmentas)"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Šlapimtakio dulkės"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Šlapimo pūslės fragmentas"),
+            waitForObject(names.nAZWA_USTAWIENIA_HeaderViewItem),
+            waitForObject(names.eNERGIA_HeaderViewItem),
+            waitForObject(names.cZ_STOTLIWO_HeaderViewItem),
+            waitForObject(names.mOC_HeaderViewItem),
+            waitForObject(names.sZER_IMPULSU_HeaderViewItem),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Piasek w nerkach (wysoki)"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Piasek w nerkach (niski)"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Drobne kamienie nerkowe"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Fragment nerki (wysoki)"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Fragment nerki (niski)"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Moczowód (fragment)"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Piasek w moczowodzie"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Fragment pęcherza moczowego"),
             waitForObjectItem(names.apollo_tvPresets_PresetsTable, "COAG"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Prostatos enukleacija (didelė)"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Prostatos enukleacija (maža)"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Audinių išgarinimas (impulsinis)"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Audinių išgarinimas (CW)"),
-            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Naviko abliacija / ekscizija "),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Enukleacja prostaty (wysoki)"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Enukleacja prostaty (niski)"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Waporyzacja tkanki (pulsacyjny)"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Waporyzacja tkanki (CW)"),
+            waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Ablacja/wycięcie guza "),
      
         ],
         screen_name="Presets Screen",

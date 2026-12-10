@@ -9,11 +9,12 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     open_default_profile_settings()
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 463, 25, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "LLietuvių k\\. (Lithuania)"), 161, 32, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 467, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Polski (Poland)"), 127, 20, Qt.NoModifier, Qt.LeftButton)
     
-    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).text), "NUOSTATOS")
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).text), "USTAWIENIA")
     test.compare(waitForObjectExists(names.apollo_lbHeader_QLabel).visible, True)
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).windowIconText), "")
     test.log("Settings Screen Verification")
     
     validate_localization(
@@ -22,12 +23,12 @@ def main():
             waitForObject(names.centralWidget_lbLang_QLabel),
             waitForObject(names.centralWidget_lbVolume_QLabel),
             waitForObject(names.centralWidget_lbBrightness_QLabel),
-            waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "LLietuvių k\\. (Lithuania)")
+            waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Polski (Poland)")
         
         ],
         screen_name="Settings Screen",
         expected_strings=[
-            "Lithuanian",
+            "Polish",
             "SETTINGS",
             "LANGUAGE",
             "SPEAKER VOLUME",

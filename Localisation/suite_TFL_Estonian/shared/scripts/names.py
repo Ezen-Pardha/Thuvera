@@ -309,3 +309,4 @@ aivComboBoxPopup_Kasvaja_QModelIndex = {"column": 0, "container": apollo_aivComb
 aivComboBoxPopup_Sissel_ige_QModelIndex = {"column": 0, "container": apollo_aivComboBoxPopup_QTreeView, "text": "Sisselõige", "type": "QModelIndex"}
 apollo_JAH_QPushButton = {"text": "JAH", "type": "QPushButton", "unnamed": 1, "visible": 1, "window": apollo_MainWindow}
 apollo_EI_QPushButton = {"text": "EI", "type": "QPushButton", "unnamed": 1, "visible": 1, "window": apollo_MainWindow}
+centralWidget_wdLeftPedal_PedalSettingsWidget = {"container": apollo_centralWidget_QStackedWidget, "name": "wdLeftPedal", "type": "PedalSettingsWidget", "visible": 1}

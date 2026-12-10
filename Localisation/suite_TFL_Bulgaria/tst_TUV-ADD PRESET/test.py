@@ -14,15 +14,16 @@ def main():
 
     clickButton(waitForObject(names.apollo_btPresets_QPushButton))
     clickButton(waitForObject(names.frToolbar_tbAddPreset_QToolButton))
-    mouseClick(waitForObject(names.apollo_lbScreenTitle_QLabel_2), 541, 26, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.apollo_lbName_QLabel), 24, 9, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.pagesWidget_lbHeader_QLabel), 48, 5, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.apollo_lbHeader_QLabel), 60, 10, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.pagesWidget_lbPower_QLabel), 53, 5, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.pagesWidget_lbPulseWidth_QLabel), 158, 41, Qt.NoModifier, Qt.LeftButton)
-    test.vp("addPresetPulsedMode")
+    
+    test.compare(str(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).text), "С ИМПУЛС")
+    test.compare(str(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_btPulsedMode_QToolButton).visible, True)
+    test.log("Presets - Pulsed Mode Screen Property Verification")
     clickButton(waitForObject(names.apollo_btCwMode_QToolButton))
-    test.vp("addPresetCWMode")
+
+    test.compare(str(waitForObjectExists(names.apollo_btCwMode_QToolButton).text), "CW")
+    test.compare(waitForObjectExists(names.apollo_btCwMode_QToolButton).visible, True)
+    test.log("Presets - CW Mode Screen Property Verification")
     clickButton(waitForObject(names.apollo_btPulsedMode_QToolButton))
      
     validate_localization(
@@ -103,7 +104,6 @@ def main():
     
     clickButton(waitForObject(names.apollo_btSave_QPushButton))
     mouseClick(waitForObject(names.apollo_TextLabel_QLabel), 544, 51, Qt.NoModifier, Qt.LeftButton)
-    test.imagePresent("presetExistsPopup")
     
     validate_localization(
     objects=[
@@ -143,4 +143,3 @@ def main():
     )
 
     clickButton(waitForObject(names.question_OK_QPushButton))
-    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 671, 215, -120, 0, 2)

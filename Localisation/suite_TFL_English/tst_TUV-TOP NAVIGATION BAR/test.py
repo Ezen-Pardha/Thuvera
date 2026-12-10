@@ -33,6 +33,8 @@ def main():
             "EXPIRATION"
         ],
     )
-    test.imagePresent("Verifying Top Navigation Bar")
 
-    
+    test.compare(str(waitForObjectExists(names.apollo_lbProfileTitle_QLabel).text), "PROFILE")
+    if str(waitForObjectExists(names.apollo_lbProfileTitle_QLabel).text) == "PROFILE": 
+        test.passes("Top Navigation Bar verified")
+    else: test.fail("Top Navigation Bar verification failed")

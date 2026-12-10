@@ -223,3 +223,5 @@ centralWidget_slPulseWidth_PulseWidthSelector = {"container": apollo_centralWidg
 apollo_sldAimingBeam_QSlider = {"name": "sldAimingBeam", "type": "QSlider", "visible": 1, "window": apollo_MainWindow}
 apollo_MessageBoxBackground = {"type": "MessageBoxBackground", "unnamed": 1, "visible": 1, "window": apollo_MainWindow}
 centralWidget_wdSlider_Slider = {"container": apollo_centralWidget_QStackedWidget, "name": "wdSlider", "type": "Slider", "visible": 1}
+keyboardFrame_g_KeyButtonLetter = {"container": apollo_keyboardFrame_QFrame, "text": "g", "type": "KeyButtonLetter", "unnamed": 1, "visible": 1}
+frmComboBoxHeader_lbLogo_QLabel = {"container": apollo_frmComboBoxHeader_ComboBoxTwin, "name": "lbLogo", "type": "QLabel", "visible": 1}

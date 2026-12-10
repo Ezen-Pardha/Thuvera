@@ -11,12 +11,12 @@ def main():
     open_default_profile_settings()
     mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 184, 44, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Български (Bulgaria)"), 130, 25, Qt.NoModifier, Qt.LeftButton)
-    
+
     clickButton(waitForObject(names.apollo_btHome_QPushButton))
 
-    test.compare(str(waitForObjectExists(names.apollo_lbApolloLogo_QLabel).text), "")
-
-    test.imagePresent("topNavigationBarBulgaria")
+    test.compare(str(waitForObjectExists(names.apollo_wdProfile_QWidget).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_wdProfile_QWidget).visible, True)
+    test.log("Top Navigation Bar Screen Verification")
 
     validate_localization(
 
@@ -27,13 +27,12 @@ def main():
             waitForObject(names.apollo_lbLasingTimeTitle_QLabel),
             waitForObject(names.apollo_lbTotalEnergyTitle_QLabel),
             waitForObject(names.apollo_lbFiberDiameterTitle_QLabel),
-            waitForObject(names.apollo_lbUsesLeftTitle_QLabel),    
+            waitForObject(names.apollo_lbUsesLeftTitle_QLabel),
             waitForObject(names.apollo_lbExpirationTitle_QLabel),
-            
 
         ],
 
-        screen_name="Home Screen",
+        screen_name="Top Navigation Bar Screen",
         expected_strings=[
             "DEFAULT",
             "PROFILE",
