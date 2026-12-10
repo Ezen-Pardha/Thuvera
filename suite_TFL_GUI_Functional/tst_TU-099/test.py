@@ -29,7 +29,7 @@ def verify_all_hemostasis_profiles():
 
         clickButton(waitForObject(names.question_YES_QPushButton))
         test.passes("PASS: Vaporize Hemostasis profile exited")
-        test.log("========== TUMOR HEMOSTASIS ==========")
+        test.log(" TUMOR HEMOSTASIS ")
         navigate_to_tumor_hemostasis()
         test.passes("PASS: Navigated to Tumor Hemostasis")
         clickButton(waitForObject(names.frWizardPlace_Tumor_Hemostasis_WizardButton))
