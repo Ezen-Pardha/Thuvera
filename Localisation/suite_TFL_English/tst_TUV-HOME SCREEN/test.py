@@ -80,7 +80,7 @@ def main():
         objects=[
             waitForObject(names.centralWidget_lbHeader_QLabel_4),
             waitForObject(names.centralWidget_lbHeader_QLabel_5),
-            waitForObject(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObject(names.centralWidget_lbPower_QLabel_2),
             waitForObject(names.centralWidget_lbPulseWidth_QLabel_2),
             waitForObject(names.centralWidget_pbPulsedMode_QToolButton_2),
             waitForObject(names.centralWidget_pbCwMode_QToolButton_2),
