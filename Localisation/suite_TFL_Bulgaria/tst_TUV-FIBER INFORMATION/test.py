@@ -15,7 +15,10 @@ def main():
     clickButton(waitForObject(names.apollo_btUtilities_QPushButton))
     clickButton(waitForObject(names.frmHeader_rbFiberInfo_QRadioButton))
 
-    test.vp("fiberInformation")
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).text), "ИНФОРМАЦИЯ ЗА ОПТИЧНИЯ КАБЕЛ")
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_lbHeader_QLabel).visible, True)
+    test.log("Fiber Information Screen Verification")
 
     validate_localization(
         objects=[

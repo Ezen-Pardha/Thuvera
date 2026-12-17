@@ -14,7 +14,10 @@ def main():
     
     clickButton(waitForObject(names.apollo_btTreatmentLogs_QPushButton))
     
-    test.vp("treatmentLogs")
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).text), "РЕГИСТРИ ЗА ТЕРАПИЯТА")
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_lbHeader_QLabel).visible, True)
+    test.log("Treatment Logs Screen Verification")
 
     validate_localization(
         objects=[

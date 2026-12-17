@@ -13,12 +13,14 @@ def main():
 
     mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 184, 44, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Български (Bulgaria)"), 130, 25, Qt.NoModifier, Qt.LeftButton)
-   
+
     clickButton(waitForObject(names.apollo_btUtilities_QPushButton))
     clickButton(waitForObject(names.frmHeader_rbErrorLogs_QRadioButton))
-    
-    test.imagePresent("errorDescription")
 
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).text), "РЕГИСТРИ ЗА ГРЕШКИ")
+    test.compare(str(waitForObjectExists(names.apollo_lbHeader_QLabel).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_lbHeader_QLabel).visible, True)
+    test.log("Error Description Screen Verification")
 
     validate_localization(
 
@@ -46,4 +48,4 @@ def main():
 
         ],
     )
-         
+

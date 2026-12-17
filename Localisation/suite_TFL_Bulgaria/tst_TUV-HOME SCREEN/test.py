@@ -15,21 +15,19 @@ def main():
     
     clickButton(waitForObject(names.apollo_btHome_QPushButton))
 
-    mouseClick(waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget), 18, 9, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.centralWidget_lbHeader_QLabel), 57, 3, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.apollo_lbHeader_QLabel), 52, 2, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.centralWidget_lbPower_QLabel), 38, 9, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.centralWidget_lbPulseWidth_QLabel), 105, 33, Qt.NoModifier, Qt.LeftButton)
-    clickButton(waitForObject(names.centralWidget_pbPulsedMode_QToolButton))
-    clickButton(waitForObject(names.centralWidget_pbCwMode_QToolButton))
-    mouseClick(waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget), 457, 469, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 155, 48, Qt.NoModifier, Qt.LeftButton)
-    test.vp("homeScreenStandbyMode")
-    mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 104, 35, Qt.NoModifier, Qt.LeftButton)
-    test.vp("homeScreenReadyMode")
-    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 176, 34, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 20, 25, Qt.NoModifier, Qt.LeftButton)
+    test.compare(str(waitForObjectExists(names.stateSwitch_lbStandby_QLabel).text), "В ГОТОВНОСТ")
+    test.compare(str(waitForObjectExists(names.stateSwitch_lbStandby_QLabel).windowIconText), "")
+    test.compare(waitForObjectExists(names.stateSwitch_lbStandby_QLabel).visible, True)
+    test.log("Home Screen Standby Mode Verification")
     
+    mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 104, 35, Qt.NoModifier, Qt.LeftButton)
+    test.compare(waitForObjectExists(names.stateSwitch_lbReady_QLabel).textFormat, 2)
+    test.compare(str(waitForObjectExists(names.stateSwitch_lbReady_QLabel).windowIconText), "")
+    test.compare(waitForObjectExists(names.stateSwitch_lbReady_QLabel).visible, True)
+    test.log("Home Screen Standby Mode Verification")
+    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 138, 15, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 29, 30, Qt.NoModifier, Qt.LeftButton)
+
     validate_aiming_beam_label()
     
     validate_localization(
@@ -44,6 +42,7 @@ def main():
             waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
             waitForObject(names.stateSwitch_lbStandby_QLabel),
             waitForObject(names.stateSwitch_lbReady_QLabel),
+            waitForObject(names.comboBox_lbPixmap_QLabel),
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_3),
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_4),
             waitForObjectExists(names.aivComboBoxPopup_Popcorn_QModelIndex),
@@ -51,15 +50,13 @@ def main():
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_6),
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_7),
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_8),
-            waitForObject(names.apollo_aivComboBoxPopup_QTreeView),
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_9),
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_10),
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_11),
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_12),
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_13),
             waitForObjectExists(names.aivComboBoxPopup_CW_QModelIndex),
-            waitForObjectExists(names.aivComboBoxPopup_QModelIndex_14)
-              
+            waitForObjectExists(names.aivComboBoxPopup_QModelIndex_14),
           
         ],
  

@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 import names
@@ -12,7 +11,7 @@ def main():
     open_default_profile_settings()
     mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 184, 44, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Български (Bulgaria)"), 130, 25, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Български (Bulgaria)"), 130, 25, Qt.NoModifier, Qt.LeftButton)
+
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
@@ -72,7 +71,7 @@ def main():
             "RECOMMENDED FIBER"
         ],
     )
-    
+
     clickButton(waitForObject(names.frWizardPlace_6_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_WizardTitle_3))
     clickButton(waitForObject(names.frWizardPlace_10_WizardButton))
@@ -81,9 +80,8 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_500_1000_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_1000_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_WizardButton_9))
-
-
     clickButton(waitForObject(names.frWizardPlace_WizardButton_6))
+
     validate_localization(
         objects=[
             waitForObject(names.frWizardPlace_6_WizardButton),
@@ -91,7 +89,6 @@ def main():
             waitForObject(names.frWizardPlace_10_WizardButton),
             waitForObject(names.frWizardPlace_WizardButton_7),
             waitForObjectExists(names.frWizardPlace_500_WizardButton),
-            # waitForObject(names.frWizardPlace_500_WizardButton),
             waitForObject(names.frWizardPlace_500_1000_WizardButton),
             waitForObject(names.frWizardPlace_1000_WizardButton)
         ],
@@ -159,9 +156,9 @@ def main():
     mouseClick(waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget), 416, 461, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 114, 36, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 205, 50, Qt.NoModifier, Qt.LeftButton)
-    
+
     validate_aiming_beam_label()
-    
+
     validate_localization(
         objects=[
             waitForObject(names.centralWidget_lbHeader_QLabel),
@@ -233,9 +230,20 @@ def main():
     clickButton(waitForObject(names.question_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
     clickButton(waitForObject(names.frWizardPlace_WizardButton))
+
     clickButton(waitForObject(names.frWizardPlace_WizardButton_2))
+    clickButton(waitForObject(names.frWizardPlace_WizardButton_2))
+    test.compare(str(waitForObjectExists(names.apollo_lbScreenTitle_QLabel).text), "АСИСТЕНТ")
+    test.compare(str(waitForObjectExists(names.apollo_WizardScreen_WizardScreen).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_WizardScreen_WizardScreen).visible, True)
+    test.log("Assistant Mode Verification Screen")
+
     clickButton(waitForObject(names.frWizardPlace_WizardApplyButton))
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 29, 11, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 33, 24, Qt.NoModifier, Qt.LeftButton)
+    test.compare(str(waitForObjectExists(names.apollo_aivComboBoxPopup_QTreeView).windowIconText), "")
+    test.compare(waitForObjectExists(names.apollo_aivComboBoxPopup_QTreeView).visible, True)
+    test.log("Presets Color Verification in Assistant Treatment Screen")
+
     validate_localization(
         objects=[
             waitForObjectExists(names.aivComboBoxPopup_QModelIndex_15),
@@ -255,7 +263,7 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_WizardButton_9))
     clickButton(waitForObject(names.frWizardPlace_WizardApplyButton))
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 7, 23, Qt.NoModifier, Qt.LeftButton)
-    
+
     validate_localization(
         objects=[
            waitForObjectExists(names.aivComboBoxPopup_QModelIndex_17),
@@ -275,7 +283,7 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_WizardButton_6))
     clickButton(waitForObject(names.frWizardPlace_WizardApplyButton))
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 38, 34, Qt.NoModifier, Qt.LeftButton)
-   
+
     validate_localization(
         objects=[
           waitForObjectExists(names.aivComboBoxPopup_QModelIndex_18)
@@ -343,7 +351,7 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_WizardApplyButton))
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 31, 27, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.apollo_aivComboBoxPopup_QTreeView, "Разрез"), 51, 32, Qt.NoModifier, Qt.LeftButton)
-    
+
     validate_localization(
         objects=[
            waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel)
@@ -356,4 +364,4 @@ def main():
 
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_QPushButton))
-    
+
