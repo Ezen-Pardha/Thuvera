@@ -87,6 +87,70 @@ def main():
             
         ],
     )
+    test.log("Left-Side Presets Validation - Home Screen")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 19, 23, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 28, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_localization(
+ 
+        objects=[
+
+            waitForObject(names.centralWidget_lbHeader_QLabel),
+            waitForObject(names.apollo_lbHeader_QLabel),
+            waitForObject(names.centralWidget_lbPower_QLabel),
+            waitForObject(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObject(names.centralWidget_pbPulsedMode_QToolButton),
+            waitForObject(names.centralWidget_pbCwMode_QToolButton),
+            waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+            waitForObjectExists(names.aivComboBoxPopup_Ledvi_ni_pesek_visoka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Ledvi_ni_pesek_nizka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Ledvi_ni_kamni_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Drobci_ledvi_nih_kamnov_visoka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Drobci_ledvi_nih_kamnov_nizka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Se_nica_fragmentacija_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Se_ni_pesek_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Drobci_se_nih_kamnov_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_COAG_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Enukleacija_prostate_visoka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Enukleacija_prostate_nizka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vaporizacija_tkiva_pulzno_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vaporizacija_tkiva_neprekinjeno_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Ablacija_ekscizija_tumorja_QModelIndex),
+            
+        ],
+ 
+        screen_name="HOME SCREEN/TREATMENT",
+ 
+        expected_strings=[
+            
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "STANDBY",
+            "READY",
+            "Kidney Dust (High)",
+            "Kidney Dust (Low)",
+            "Kidney Popcorn",
+            "Kidney Fragment (High)",
+            "Kidney Fragment (Low)",
+            "Ureter (Fragment)",
+            "Ureter Dust",
+            "Bladder Fragment",
+            "COAG",
+            "Prostate Enucleate (High)",
+            "Prostate Enucleate (Low)",
+            "Tissue Vaporize (Pulsed)",
+            "Tissue Vaporize (CW)",
+            "Tumor Ablation/Excision"
+            
+        ],
+    )
+    test.log("Right-Side Presets Validation - Home Screen")    
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 16, 22, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.centralWidget_pbReduce_QPushButton))
     mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel), 69, 20, Qt.NoModifier, Qt.LeftButton)

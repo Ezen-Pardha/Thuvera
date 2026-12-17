@@ -9,9 +9,9 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     open_default_profile_settings() 
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 467, 24, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Polski (Poland)"), 127, 20, Qt.NoModifier, Qt.LeftButton)
-    
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 477, 32, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Svenska (Sweden)"), 141, 29, Qt.NoModifier, Qt.LeftButton)
+   
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_TAK_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
@@ -163,7 +163,11 @@ def main():
             "STANDBY"
         ],
     )
-    
+    test.log("Left Side Strings Validation")
+
+    test.compare(str(waitForObjectExists(names.centralWidget_lbHeader_QLabel).text), "ENERGIA (J)")
+    test.compare(str(waitForObjectExists(names.centralWidget_lbHeader_QLabel_4).text), "ENERGIA (J)")
+
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 25, 21, Qt.NoModifier, Qt.LeftButton)
   
     validate_localization(
@@ -239,7 +243,7 @@ def main():
             "Kidney Dust"
         ],
     )
-
+    test.log("Left Side Strings Validation")
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 15, 25, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_TAK_QPushButton))

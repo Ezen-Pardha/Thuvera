@@ -728,3 +728,5 @@ aivComboBoxPopup_Vaporizza_QModelIndex = {"column": 0, "container": apollo_aivCo
 aivComboBoxPopup_Emostasi_QModelIndex = {"column": 0, "container": apollo_aivComboBoxPopup_QTreeView, "text": "Emostasi", "type": "QModelIndex"}
 aivComboBoxPopup_Tumore_QModelIndex = {"column": 0, "container": apollo_aivComboBoxPopup_QTreeView, "text": "Tumore", "type": "QModelIndex"}
 aivComboBoxPopup_Incisione_QModelIndex = {"column": 0, "container": apollo_aivComboBoxPopup_QTreeView, "text": "Incisione", "type": "QModelIndex"}
+centralWidget_comboBox_ComboBox_2 = {"container": apollo_centralWidget_QStackedWidget, "name": "comboBox", "occurrence": 2, "type": "ComboBox", "visible": 1}
+comboBox_lbPixmap_QLabel_2 = {"container": centralWidget_comboBox_ComboBox_2, "name": "lbPixmap", "type": "QLabel", "visible": 1}

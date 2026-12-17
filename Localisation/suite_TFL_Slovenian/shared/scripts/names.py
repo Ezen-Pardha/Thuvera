@@ -897,3 +897,5 @@ o_IRINA_PULZA_HeaderViewItem = {"container": tvPresets_QHeaderView, "text": "ŠI
 dATUM_IN_AS_HeaderViewItem = {"container": tvErrorLog_QHeaderView, "text": "DATUM IN ČAS", "type": "HeaderViewItem", "visible": True}
 kODA_NAPAKE_HeaderViewItem = {"container": tvErrorLog_QHeaderView, "text": "KODA NAPAKE", "type": "HeaderViewItem", "visible": True}
 oPIS_NAPAKE_HeaderViewItem = {"container": tvErrorLog_QHeaderView, "text": "OPIS NAPAKE", "type": "HeaderViewItem", "visible": True}
+centralWidget_comboBox_ComboBox_2 = {"container": apollo_centralWidget_QStackedWidget, "name": "comboBox", "occurrence": 2, "type": "ComboBox", "visible": 1}
+comboBox_lbPixmap_QLabel_2 = {"container": centralWidget_comboBox_ComboBox_2, "name": "lbPixmap", "type": "QLabel", "visible": 1}
