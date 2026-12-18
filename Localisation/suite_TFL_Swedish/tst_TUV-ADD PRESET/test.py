@@ -141,4 +141,5 @@ def main():
             "CANCEL"
         ],
     )
+
     clickButton(waitForObject(names.question_OK_QPushButton))
