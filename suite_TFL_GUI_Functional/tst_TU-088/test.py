@@ -14,7 +14,7 @@ def main():
     clickButton(waitForObject(names.centralWidget_pbEnlarge_QPushButton))
     test.passes("Energy value is increased")
 
-    # test.compare(str(waitForObjectExists(names.centralWidget_pbSaveSettings_QPushButton).text), "SAVE SETTINGS")
+    
 
     """Verify Save Settings button text"""
     try:
