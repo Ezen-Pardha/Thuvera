@@ -27,7 +27,3 @@ def main():
     getValues(names.centralWidget_wdSlider_Slider_2)
     mouseDrag(waitForObject(names.centralWidget_wdSlider_Slider_2), 119, 45, 36, 1, 1, Qt.LeftButton)
     getValues(names.centralWidget_wdSlider_Slider_2)
-
-
-    
-    

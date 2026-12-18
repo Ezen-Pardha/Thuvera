@@ -592,3 +592,11 @@ frmHeader_cbSelectAll_QCheckBox = {"container": apollo_frmHeader_QFrame, "name":
 apollo_pbDownload_QPushButton = {"name": "pbDownload", "type": "QPushButton", "visible": 1, "window": apollo_MainWindow}
 
 
+centralWidget_lbDualPulse_QLabel = {"container": apollo_centralWidget_QStackedWidget, "name": "lbDualPulse", "type": "QLabel", "visible": 1}
+centralWidget_lbDualPulse_QLabel_2 = {"container": apollo_centralWidget_QStackedWidget, "name": "lbDualPulse", "occurrence": 2, "type": "QLabel", "visible": 1}
+centralWidget_btDualPulse_ButtonWithClickSound_2 = {"container": apollo_centralWidget_QStackedWidget, "name": "btDualPulse", "occurrence": 2, "type": "ButtonWithClickSound", "visible": 1}
+centralWidget_lbPower_QLabel_2 = {"container": apollo_centralWidget_QStackedWidget, "name": "lbPower", "occurrence": 2, "type": "QLabel", "visible": 1}
+centralWidget_lbHeader_QLabel_5 = {"container": apollo_centralWidget_QStackedWidget, "name": "lbHeader", "occurrence": 3, "type": "QLabel", "visible": 1}
+centralWidget_lbHeader_QLabel_4 = {"container": apollo_centralWidget_QStackedWidget, "name": "lbHeader", "occurrence": 4, "type": "QLabel", "visible": 1}
+tvPresets_t1_QModelIndex = {"column": 0, "container": apollo_tvPresets_PresetsTable, "text": "t1", "type": "QModelIndex"}
+tvPresets_t2_QModelIndex = {"column": 0, "container": apollo_tvPresets_PresetsTable, "text": "t2", "type": "QModelIndex"}

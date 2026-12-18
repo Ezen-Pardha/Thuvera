@@ -9,58 +9,78 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     clickButton(waitForObject(names.sclProfiles_Default_ProfileButton))
     clickButton(waitForObject(names.apollo_btPresets_QPushButton))
-    
+
+    clickButton(waitForObject(names.frToolbar_tbAddPreset_QToolButton))
     snooze(2)
-    preset_table = waitForObject(
-        names.apollo_tvPresets_PresetsTable
-    )
+    mouseClick(waitForObject(names.apollo_edName_QLineEdit))
+    snooze(2)
+    clickButton(waitForObject(names.keyboardFrame_t_KeyButtonLetter))
+    snooze(2)
+    clickButton(waitForObject(names.keyboardFrame_123_KeyButtonNumSwitch))
+    snooze(2)
+    clickButton(waitForObject(names.keyboardFrame_1_KeyButtonLetter))
+    snooze(2)
+    clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
+    snooze(2)
+    clickButton(waitForObject(names.apollo_btSave_QPushButton))
+    snooze(2)
+    clickButton(waitForObject(names.frToolbar_tbAddPreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObject(names.apollo_edName_QLineEdit))
+    snooze(2)
+    clickButton(waitForObject(names.keyboardFrame_t_KeyButtonLetter))
+    snooze(2)
+    clickButton(waitForObject(names.keyboardFrame_123_KeyButtonNumSwitch))
+    snooze(2)
+    clickButton(waitForObject(names.keyboardFrame_2_KeyButtonLetter))
+    snooze(2)
+    clickButton(waitForObject(names.keyboardFrame_Enter_KeyButtonEnter))
+    snooze(2)
+    clickButton(waitForObject(names.apollo_btSave_QPushButton))
+    snooze(2)
+    clickButton(waitForObject(names.frToolbar_tbEditPreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "Kidney Dust (High)"))
+    snooze(2)
+    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 552, 338, -120, 0, 2)
+    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 552, 338, -120, 0, 2)
+    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 552, 338, -120, 0, 2)
+    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 552, 338, -120, 0, 2)
+    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 552, 338, -120, 0, 2)
+    sendEvent("QWheelEvent", waitForObject(names.apollo_tvPresets_PresetsTable), 552, 338, -120, 0, 2)
+    clickButton(waitForObject(names.frToolbar_tbEditPreset_QToolButton))
+    snooze(2)
+    test.compare(waitForObjectExists(names.tvPresets_t1_QModelIndex).enabled, True)
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "6_2"))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "6_2"))
+    snooze(2)
+    clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
+    snooze(2)
+    test.compare(waitForObjectExists(names.tvPresets_t2_QModelIndex).enabled, True)
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "8"))
+    snooze(2)
+    clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "0\\.10000000149011612_1"))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "0\\.10000000149011612_1"))
+    snooze(2)
+    clickButton(waitForObject(names.question_OK_QPushButton))
+    snooze(2)
+    clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "t2"))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "t2"))
+    snooze(2)
+    clickButton(waitForObject(names.question_OK_QPushButton))
+    snooze(2)
 
-    test.verify(
-        preset_table.visible,
-        "PASS: Presets table is displayed"
-    )
-
- 
-    user_preset = waitForObjectItem(
-        names.apollo_tvPresets_PresetsTable,
-        "kidney"
-    )
-
-    test.verify(
-        user_preset is not None,
-        "PASS: Kidney preset is displayed"
-    )
-
- 
-    headers = [
-        (names.pRESET_NAME_HeaderViewItem, "Preset Name"),
-        (names.eNERGY_HeaderViewItem, "Pulse Energy"),
-        (names.fREQUENCY_HeaderViewItem, "Frequency"),
-        (names.pOWER_HeaderViewItem, "Average Power"),
-        (names.pULSE_WIDTH_HeaderViewItem, "Pulse Width")
-    ]
-
-    for header, description in headers:
-
-        obj = waitForObject(header)
-
-        test.verify(
-            obj.visible,
-            "PASS: {} header is displayed".format(description)
-        )
-
-  
-    sendEvent(
-        "QWheelEvent",
-        preset_table,
-        500, 300,
-        -120, 0, 2
-    )
-
-    snooze(1)
-
-    test.verify(
-        preset_table.visible,
-        "PASS: Preset list remains displayed after scrolling"
-    )
+    clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
+    snooze(2)
+    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "t2"))
+    snooze(2)    
 
