@@ -22,6 +22,67 @@ def main():
     test.compare(str(waitForObjectExists(names.stateSwitch_lbReady_QLabel).text), "PRIPRAVLJEN")
     test.compare(waitForObjectExists(names.stateSwitch_lbReady_QLabel).visible, True)
     test.log("Home/Treatment Screen Ready Mode Verification")
+    
+    validate_aiming_beam_label()
+
+    validate_localization(
+
+        objects=[
+            
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel),
+            waitForObjectExists(names.stateSwitch_lbStandby_QLabel),
+            waitForObjectExists(names.stateSwitch_lbReady_QLabel),
+            
+         ],
+
+        screen_name="HOME SCREEN/TREATMENT",
+
+        expected_strings=[
+
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "STANDBY",
+            "READY",
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Ready Screen")
+    
+    validate_aiming_beam_label()
+
+    validate_localization(
+
+        objects=[
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbPower_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbPulseWidth_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel_2),
+            waitForObjectExists(names.stateSwitch_lbStandby_QLabel),
+            waitForObjectExists(names.stateSwitch_lbReady_QLabel),
+               
+         ],
+
+        screen_name="HOME SCREEN/TREATMENT",
+
+        expected_strings=[
+
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "STANDBY",
+            "READY",
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Ready Screen")
 
     mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 177, 25, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 23, 12, Qt.NoModifier, Qt.LeftButton)
@@ -37,7 +98,7 @@ def main():
             waitForObject(names.centralWidget_lbPower_QLabel),
             waitForObject(names.centralWidget_lbPulseWidth_QLabel),
             waitForObject(names.centralWidget_pbPulsedMode_QToolButton),
-            waitForObject(names.centralWidget_pbCwMode_QToolButton),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton),
             waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
             waitForObject(names.stateSwitch_lbStandby_QLabel),
             waitForObject(names.stateSwitch_lbReady_QLabel),
@@ -87,6 +148,72 @@ def main():
             
         ],
     )
+    test.log("Left Side Presets Validation") 
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 29, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 20, 21, Qt.NoModifier, Qt.LeftButton)
+
+    validate_aiming_beam_label()
+
+    validate_localization(
+ 
+        objects=[
+
+            waitForObject(names.centralWidget_lbHeader_QLabel),
+            waitForObject(names.apollo_lbHeader_QLabel),
+            waitForObject(names.centralWidget_lbPower_QLabel),
+            waitForObject(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObject(names.centralWidget_pbPulsedMode_QToolButton),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton),
+            waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+            waitForObjectExists(names.aivComboBoxPopup_Ledvi_ni_pesek_visoka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Ledvi_ni_pesek_nizka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Ledvi_ni_kamni_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Drobci_ledvi_nih_kamnov_visoka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Drobci_ledvi_nih_kamnov_nizka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Se_nica_fragmentacija_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Se_ni_pesek_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Drobci_se_nih_kamnov_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_COAG_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Enukleacija_prostate_visoka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Enukleacija_prostate_nizka_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vaporizacija_tkiva_pulzno_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vaporizacija_tkiva_neprekinjeno_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Ablacija_ekscizija_tumorja_QModelIndex),
+            
+        ],
+ 
+        screen_name="HOME SCREEN/TREATMENT",
+ 
+        expected_strings=[
+            
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "STANDBY",
+            "READY",
+            "Kidney Dust (High)",
+            "Kidney Dust (Low)",
+            "Kidney Popcorn",
+            "Kidney Fragment (High)",
+            "Kidney Fragment (Low)",
+            "Ureter (Fragment)",
+            "Ureter Dust",
+            "Bladder Fragment",
+            "COAG",
+            "Prostate Enucleate (High)",
+            "Prostate Enucleate (Low)",
+            "Tissue Vaporize (Pulsed)",
+            "Tissue Vaporize (CW)",
+            "Tumor Ablation/Excision"
+            
+        ],
+    )
+    test.log("Right Side Presets Validation")
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 16, 22, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.centralWidget_pbReduce_QPushButton))
     mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel), 69, 20, Qt.NoModifier, Qt.LeftButton)
