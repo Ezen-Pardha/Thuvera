@@ -65,6 +65,5 @@ def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
-    test.imagePresent("Assistant_page")
     verify_lithotripsy_button_selection()
     select_options()

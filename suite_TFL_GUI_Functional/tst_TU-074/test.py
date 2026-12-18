@@ -5,31 +5,31 @@ from common import *
 
 def verify_profile_dropdown_and_reduce_settings():
     clickButton(waitForObject(names.frWizardPlace_ADVANCE_WizardApplyButton))
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel),
-               8, 24, Qt.NoModifier, Qt.LeftButton)
-    test.imagePresent("TU_076_left")
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel))
 
-    mouseClick(waitForObject(names.apollo_frmComboBoxShadow_QFrame),
-               684, 109, Qt.NoModifier, Qt.LeftButton)
-    test.log("RIGHT dropdown was closed.")
+    test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).enabled, True)
+    test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).objectName), "frmComboBoxHeader")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).enabled, True)
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).text, "Vaporize")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).displayText, "Vaporize")
 
-    mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel_2),
-               127, 41, Qt.NoModifier, Qt.LeftButton)
-    test.imagePresent("TU_076_Right")
-
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel),
-               32, 37, Qt.NoModifier, Qt.LeftButton)
-    test.log("Dropdown selection completed.")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel))
+    mouseClick(waitForObject(names.centralWidget_wdLeftPedal_PedalSettingsWidget))
+    mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel_2))
+    test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).enabled, True)
+    test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).objectName), "frmComboBoxHeader")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).text, "Vaporize")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).displayText, "Vaporize")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel))
+    
     for _ in range(3):
         clickButton(waitForObject(names.centralWidget_pbReduce_QPushButton_3))
     test.imagePresent("Exit_mode")
     clickButton(waitForObject(names.apollo_YES_QPushButton))
 
-    # test.imagePresent("TU-075")
-
     test.compare(waitForObjectExists(names.centralWidget_comboBox_ComboBox_2).visible, True)
-
-    # test.breakpoint()
 
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.apollo_YES_QPushButton))

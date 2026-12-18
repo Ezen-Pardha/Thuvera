@@ -619,8 +619,9 @@ def main():
 
         clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
         mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "-_2"), 44, 40, Qt.NoModifier, Qt.LeftButton)
-        mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "-_2"), 44, 40, Qt.NoModifier, Qt.LeftButton)
+        snooze(2)
         clickButton(waitForObject(names.question_OK_QPushButton))
+        snooze(2)
 
     finally:
         test.log("Passed")
