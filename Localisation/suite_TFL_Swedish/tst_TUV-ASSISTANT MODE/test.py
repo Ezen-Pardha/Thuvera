@@ -6,9 +6,10 @@ from common import *
 def main():
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
     enterpin()
-    open_default_profile_settings()
-    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 99, 20, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Svenska (Sweden)"), 162, 46, Qt.NoModifier, Qt.LeftButton)
+    open_default_profile_settings() 
+    mouseClick(waitForObject(names.frmComboBox_cbLang_QComboBox), 477, 32, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Svenska (Sweden)"), 141, 29, Qt.NoModifier, Qt.LeftButton)
+   
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
@@ -191,10 +192,15 @@ def main():
             "STANDBY"
         ],
     )
+    test.log("Left Side Strings Validation")
+
+    test.compare(str(waitForObjectExists(names.centralWidget_lbHeader_QLabel).text), "ENERGIA (J)")
+    test.compare(str(waitForObjectExists(names.centralWidget_lbHeader_QLabel_4).text), "ENERGIA (J)")
+
     validate_aiming_beam_label()
     mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel), 47, 25, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObjectItem(names.apollo_aivComboBoxPopup_QTreeView, "Enukleation"), 266, 31, Qt.NoModifier, Qt.LeftButton)
-    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 26, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 25, 21, Qt.NoModifier, Qt.LeftButton)
     validate_localization(
         objects=[
             waitForObjectExists(names.aivComboBoxPopup_Enukleation_QModelIndex),
@@ -261,6 +267,7 @@ def main():
             "Kidney Dust"
         ],
     )
+    test.log("Left Side Strings Validation")
 
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Njurfragment_QModelIndex).backgroundColor, "#FFD69B55")
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Njurfragment_QModelIndex).text, "Njurfragment")
@@ -269,7 +276,7 @@ def main():
         test.passes("Lithotripsy Kidney Adv Screen Verified")
     else: test.fail("Lithotripsy Kidney Adv Screen Verification failed")
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 10, 29, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 15, 25, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_JA_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))

@@ -790,3 +790,5 @@ gALIA_HeaderViewItem = {"container": tvPresets_QHeaderView, "text": "GALIA", "ty
 iMPULSO_PLOTIS_HeaderViewItem = {"container": tvPresets_QHeaderView, "text": "IMPULSO PLOTIS", "type": "HeaderViewItem", "visible": True}
 sclProfiles_Numatytasis_ProfileButton = {"container": apollo_sclProfiles_ProfilesScroll, "text": "Numatytasis", "type": "ProfileButton", "unnamed": 1, "visible": 1}
 keyboardFrame_ABC_KeyButtonNumSwitch = {"container": apollo_keyboardFrame_QFrame, "text": "ABC", "type": "KeyButtonNumSwitch", "unnamed": 1, "visible": 1}
+centralWidget_comboBox_ComboBox_2 = {"container": apollo_centralWidget_QStackedWidget, "name": "comboBox", "occurrence": 2, "type": "ComboBox", "visible": 1}
+comboBox_lbPixmap_QLabel_2 = {"container": centralWidget_comboBox_ComboBox_2, "name": "lbPixmap", "type": "QLabel", "visible": 1}

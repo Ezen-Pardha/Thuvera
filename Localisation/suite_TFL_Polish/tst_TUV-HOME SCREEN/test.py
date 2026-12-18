@@ -87,6 +87,69 @@ def main():
             
         ],
     )
+    test.log("Left-Side Presets Validation -Home Screen")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 27, 21, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 26, 24, Qt.NoModifier, Qt.LeftButton)
+
+    validate_localization(
+ 
+        objects=[
+
+            waitForObject(names.centralWidget_lbHeader_QLabel),
+            waitForObject(names.apollo_lbHeader_QLabel),
+            waitForObject(names.centralWidget_lbPower_QLabel),
+            waitForObject(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObject(names.centralWidget_pbPulsedMode_QToolButton),
+            waitForObject(names.centralWidget_pbCwMode_QToolButton),
+            waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+            waitForObjectExists(names.aivComboBoxPopup_Piasek_w_nerkach_wysoki_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Piasek_w_nerkach_niski_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Drobne_kamienie_nerkowe_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Fragment_nerki_wysoki_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Fragment_nerki_niski_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Moczow_d_fragment_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Piasek_w_moczowodzie_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Fragment_p_cherza_moczowego_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_COAG_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Enukleacja_prostaty_wysoki_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Enukleacja_prostaty_niski_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Waporyzacja_tkanki_pulsacyjny_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Waporyzacja_tkanki_CW_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Ablacja_wyci_cie_guza_QModelIndex),
+        ],
+ 
+        screen_name="HOME SCREEN/TREATMENT",
+ 
+        expected_strings=[
+            
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "STANDBY",
+            "READY",
+            "Kidney Dust (High)",
+            "Kidney Dust (Low)",
+            "Kidney Popcorn",
+            "Kidney Fragment (High)",
+            "Kidney Fragment (Low)",
+            "Ureter (Fragment)",
+            "Ureter Dust",
+            "Bladder Fragment",
+            "COAG",
+            "Prostate Enucleate (High)",
+            "Prostate Enucleate (Low)",
+            "Tissue Vaporize (Pulsed)",
+            "Tissue Vaporize (CW)",
+            "Tumor Ablation/Excision"
+            
+        ],
+    )
+    test.log("Right-Side Presets Validation -Home Screen")
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 16, 22, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.centralWidget_pbReduce_QPushButton))
     mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel), 69, 20, Qt.NoModifier, Qt.LeftButton)
