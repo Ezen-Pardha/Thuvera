@@ -13,7 +13,6 @@ def main():
     mouseClick(waitForObjectItem(names.frmComboBox_cbLang_QComboBox, "Magyar (Hungary)"), 97, 37, Qt.NoModifier, Qt.LeftButton)
     
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
-
     clickButton(waitForObject(names.question_IGEN_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
 
@@ -163,7 +162,90 @@ def main():
             "STANDBY"
         ],
     )
+    test.log("Left Side Parameter Strings Validation in Standby Screen")
     
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_4),
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_5),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbDualPulse_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.centralWidget_pbPulsedMode_QToolButton_2),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton_2),        
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Standby Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 80, 30, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+    
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Ready Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel_2),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Ready Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 149, 36, Qt.NoModifier, Qt.LeftButton)
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 15, 21, Qt.NoModifier, Qt.LeftButton)
 
     validate_localization(
@@ -204,8 +286,50 @@ def main():
             "Tumor Ablation/Excision"
         ],
     )
+    test.log("Left Side Presets Validation")  
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 25, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 29, 23, Qt.NoModifier, Qt.LeftButton)
+    validate_localization(
+        objects=[        
+        
+            waitForObjectExists(names.aivComboBoxPopup_Enukle_ci_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Kis_teljes_tm_ny_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vesek_por_magas_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vesek_por_alacsony_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vesek_popcorn_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vesek_t_rmel_k_magas_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vesek_t_rmel_k_alacsony_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Ur_terpor_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_H_gyh_lyag_t_rmel_k_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_KOAG_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Prosztata_enukle_ci_magas_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Prosztata_enukle_ci_alacsony_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Sz_vegelp_rologtat_s_impulzusos_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Sz_vegelp_rologtat_s_folytonos_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Tumor_ablatio_excisio_QModelIndex),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "Enucleation",
+            "Low Power",
+            "Kidney Dust (High)",
+            "Kidney Dust (Low)",
+            "Kidney Popcorn",
+            "Kidney Fragment (High)",
+            "Kidney Fragment (Low)",
+            "Ureter Dust",
+            "Bladder Fragment",
+            "COAG",
+            "Prostate Enucleate (High)",
+            "Prostate Enucleate (Low)",
+            "Tissue Vaporize (Pulsed)",
+            "Tissue Vaporize (CW)",
+            "Tumor Ablation/Excision"
+        ],
+    )
+    test.log("Right Side Presets Validation")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 27, 23, Qt.NoModifier, Qt.LeftButton)
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_IGEN_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
@@ -235,8 +359,136 @@ def main():
             "Kidney Dust"
         ],
     )
+    test.log("Left Side Presets Validation")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 25, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_localization(
+        objects=[
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 29, 23, Qt.NoModifier, Qt.LeftButton)
+            waitForObjectExists(names.aivComboBoxPopup_Vesek_t_rmel_k_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Vesek_por_QModelIndex)
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "Kidney Fragment",
+            "Kidney Dust"
+        ],
+    )
+    test.log("Right Side Presets Validation")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 25, 22, Qt.NoModifier, Qt.LeftButton)
+
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            waitForObject(names.centralWidget_lbHeader_QLabel),
+            waitForObject(names.apollo_lbHeader_QLabel),
+            waitForObject(names.centralWidget_lbPower_QLabel),
+            waitForObject(names.centralWidget_lbDualPulse_QLabel),
+            waitForObject(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObject(names.centralWidget_pbPulsedMode_QToolButton),
+            waitForObject(names.centralWidget_pbCwMode_QToolButton),
+            waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Standby Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_4),
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_5),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbDualPulse_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.centralWidget_pbPulsedMode_QToolButton_2),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton_2),        
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Standby Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 80, 30, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+    
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Ready Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel_2),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Ready Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 149, 36, Qt.NoModifier, Qt.LeftButton) 
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_IGEN_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
@@ -256,7 +508,135 @@ def main():
             "Ureter Dust"
         ],
     )
+    test.log("Left Side Presets Validation")
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 29, 23, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
+    validate_localization(
+        objects=[
+           waitForObjectExists(names.aivComboBoxPopup_Ur_ter_t_rmel_k_QModelIndex_2),
+           waitForObjectExists(names.aivComboBoxPopup_Ur_terpor_QModelIndex),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "Ureter Fragment",
+            "Ureter Dust"
+        ],
+    )
+    test.log("Right Side Presets Validation")
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            waitForObject(names.centralWidget_lbHeader_QLabel),
+            waitForObject(names.apollo_lbHeader_QLabel),
+            waitForObject(names.centralWidget_lbPower_QLabel),
+            waitForObject(names.centralWidget_lbDualPulse_QLabel),
+            waitForObject(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObject(names.centralWidget_pbPulsedMode_QToolButton),
+            waitForObject(names.centralWidget_pbCwMode_QToolButton),
+            waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Standby Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_4),
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_5),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbDualPulse_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.centralWidget_pbPulsedMode_QToolButton_2),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton_2),        
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Standby Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 80, 30, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+    
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Ready Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel_2),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Ready Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 149, 36, Qt.NoModifier, Qt.LeftButton) 
+    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 149, 36, Qt.NoModifier, Qt.LeftButton) 
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_IGEN_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
@@ -274,8 +654,133 @@ def main():
             "Bladder Fragmentation"
         ],
     )
+    test.log("Left Side Presets Validation")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 25, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 29, 23, Qt.NoModifier, Qt.LeftButton)
+    validate_localization(
+        objects=[
+          waitForObjectExists(names.aivComboBoxPopup_H_lyagfragment_ci_QModelIndex)
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "Bladder Fragmentation"
+        ],
+    )
+    test.log("Right Side Presets Validation")
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
+
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            waitForObject(names.centralWidget_lbHeader_QLabel),
+            waitForObject(names.apollo_lbHeader_QLabel),
+            waitForObject(names.centralWidget_lbPower_QLabel),
+            waitForObject(names.centralWidget_lbDualPulse_QLabel),
+            waitForObject(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObject(names.centralWidget_pbPulsedMode_QToolButton),
+            waitForObject(names.centralWidget_pbCwMode_QToolButton),
+            waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Standby Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_4),
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_5),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbDualPulse_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.centralWidget_pbPulsedMode_QToolButton_2),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton_2),        
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Standby Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 80, 30, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+    
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Ready Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel_2),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Ready Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 149, 36, Qt.NoModifier, Qt.LeftButton) 
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_IGEN_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
@@ -295,8 +800,111 @@ def main():
             "Hemostasis"
         ],
     )
+    test.log("Left Side Presets Validation")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 25, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 29, 23, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_localization(
+        objects=[
+            waitForObjectExists(names.aivComboBoxPopup_Elp_rologtat_s_QModelIndex),
+            waitForObjectExists(names.aivComboBoxPopup_Hemoszt_zis_QModelIndex)
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "Vaporize",
+            "Hemostasis"
+        ],
+    )
+    test.log("Right Side Presets Validation")
+    mouseClick(waitForObjectItem(names.apollo_aivComboBoxPopup_QTreeView, "Elpárologtatás"), 271, 37, Qt.NoModifier, Qt.LeftButton)
+
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.apollo_lbHeader_QLabel),
+            waitForObjectExists(names.centralWidget_pbPulsedMode_QToolButton),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "POWER (W)",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Standby Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel),
+            waitForObjectExists(names.centralWidget_pbPulsedMode_QToolButton_2),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton_2),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "POWER (W)",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Standby Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 80, 30, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+    
+            waitForObjectExists(names.centralWidget_lbPower_QLabel),
+            waitForObjectExists(names.selectedCWModeWidget_lbModeName_QLabel),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+           
+            "POWER (W)",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Ready Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.selectedCWModeWidget_lbModeName_QLabel_2),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "POWER (W)",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Ready Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 149, 36, Qt.NoModifier, Qt.LeftButton) 
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_IGEN_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
@@ -304,6 +912,7 @@ def main():
     clickButton(waitForObject(names.frWizardPlace_Tumor_Hemoszt_zis_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_EL_RE_WizardApplyButton))
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel), 25, 30, Qt.NoModifier, Qt.LeftButton)
+    
     validate_localization(
         objects=[
 
@@ -314,12 +923,137 @@ def main():
             "Tumor"
         ],
     )
+    test.log("Left Side Presets Validation")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 25, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
+ 
+    validate_localization(
+        objects=[
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 29, 23, Qt.NoModifier, Qt.LeftButton)
+            waitForObject(names.aivComboBoxPopup_Tumor_QModelIndex)
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "Tumor"
+        ],
+    )
+    test.log("Right Side Presets Validation")
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
+
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            waitForObject(names.centralWidget_lbHeader_QLabel),
+            waitForObject(names.apollo_lbHeader_QLabel),
+            waitForObject(names.centralWidget_lbPower_QLabel),
+            waitForObject(names.centralWidget_lbDualPulse_QLabel),
+            waitForObject(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObject(names.centralWidget_pbPulsedMode_QToolButton),
+            waitForObject(names.centralWidget_pbCwMode_QToolButton),
+            waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Standby Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_4),
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_5),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbDualPulse_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.centralWidget_pbPulsedMode_QToolButton_2),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton_2),        
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Standby Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 80, 30, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+    
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Ready Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel_2),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Ready Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 149, 36, Qt.NoModifier, Qt.LeftButton) 
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_IGEN_QPushButton))
     clickButton(waitForObject(names.apollo_tbAssistant_QToolButton))
-
     clickButton(waitForObject(names.frWizardPlace_L_gysz_vet_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_Bev_g_s_Hemoszt_zis_WizardButton))
     clickButton(waitForObject(names.frWizardPlace_EL_RE_WizardApplyButton))
@@ -334,7 +1068,132 @@ def main():
             "Incision"
         ],
     )
+    test.log("Left Side Presets Validation")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 25, 24, Qt.NoModifier, Qt.LeftButton)
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
+ 
+    validate_localization(
+        objects=[
+           waitForObject(names.aivComboBoxPopup_Bev_g_s_QModelIndex)
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "Incision"
+        ],
+    )
+    test.log("Right Side Presets Validation")
+    mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel_2), 23, 24, Qt.NoModifier, Qt.LeftButton)
 
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel), 29, 23, Qt.NoModifier, Qt.LeftButton)
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            waitForObject(names.centralWidget_lbHeader_QLabel),
+            waitForObject(names.apollo_lbHeader_QLabel),
+            waitForObject(names.centralWidget_lbPower_QLabel),
+            waitForObject(names.centralWidget_lbDualPulse_QLabel),
+            waitForObject(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObject(names.centralWidget_pbPulsedMode_QToolButton),
+            waitForObject(names.centralWidget_pbCwMode_QToolButton),
+            waitForObject(names.centralWidget_PulseModeWidget_PulseModeWidget),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Standby Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_4),
+            waitForObjectExists(names.centralWidget_lbHeader_QLabel_5),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbDualPulse_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.centralWidget_pbPulsedMode_QToolButton_2),
+            waitForObjectExists(names.centralWidget_pbCwMode_QToolButton_2),        
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "CW",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Standby Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbReady_QLabel), 80, 30, Qt.NoModifier, Qt.LeftButton)
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+    
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Left Side Parameter Strings Validation in Ready Screen")
+    
+    validate_aiming_beam_label()
+    
+    validate_localization(
+        objects=[
+            
+            waitForObjectExists(names.selectedPulseModeWidget_lbEnergy_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbFrequency_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPower_QLabel_2),
+            waitForObjectExists(names.centralWidget_lbPulseWidth_QLabel_2),
+            waitForObjectExists(names.selectedPulseModeWidget_lbModeName_QLabel_2),
+            waitForObject(names.stateSwitch_lbStandby_QLabel),
+            waitForObject(names.stateSwitch_lbReady_QLabel),
+        ],
+        screen_name="ASSISTANT MODE",
+        expected_strings=[
+            "ENERGY (J)",
+            "FREQUENCY (Hz)",
+            "POWER (W)",
+            "PULSE WIDTH",
+            "PULSED",
+            "READY",
+            "STANDBY"
+        ],
+    )
+    test.log("Right Side Parameter Strings Validation in Ready Screen")
+    mouseClick(waitForObject(names.stateSwitch_lbStandby_QLabel), 149, 36, Qt.NoModifier, Qt.LeftButton) 
     clickButton(waitForObject(names.apollo_btExitProfile_QPushButton))
     clickButton(waitForObject(names.question_IGEN_QPushButton))
