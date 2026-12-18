@@ -848,5 +848,3 @@ mOC_HeaderViewItem = {"container": tvPresets_QHeaderView, "text": "MOC", "type":
 sZER_IMPULSU_HeaderViewItem = {"container": tvPresets_QHeaderView, "text": "SZER. IMPULSU", "type": "HeaderViewItem", "visible": True}
 question_NIE_QPushButton = {"container": apollo_Question_MessageBox, "text": "NIE", "type": "QPushButton", "unnamed": 1, "visible": 1}
 sclProfiles_Domy_lny_ProfileButton = {"container": apollo_sclProfiles_ProfilesScroll, "text": "Domyślny", "type": "ProfileButton", "unnamed": 1, "visible": 1}
-centralWidget_comboBox_ComboBox_2 = {"container": apollo_centralWidget_QStackedWidget, "name": "comboBox", "occurrence": 2, "type": "ComboBox", "visible": 1}
-comboBox_lbPixmap_QLabel_2 = {"container": centralWidget_comboBox_ComboBox_2, "name": "lbPixmap", "type": "QLabel", "visible": 1}

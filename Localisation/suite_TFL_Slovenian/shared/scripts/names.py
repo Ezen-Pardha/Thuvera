@@ -897,10 +897,6 @@ o_IRINA_PULZA_HeaderViewItem = {"container": tvPresets_QHeaderView, "text": "ŠI
 dATUM_IN_AS_HeaderViewItem = {"container": tvErrorLog_QHeaderView, "text": "DATUM IN ČAS", "type": "HeaderViewItem", "visible": True}
 kODA_NAPAKE_HeaderViewItem = {"container": tvErrorLog_QHeaderView, "text": "KODA NAPAKE", "type": "HeaderViewItem", "visible": True}
 oPIS_NAPAKE_HeaderViewItem = {"container": tvErrorLog_QHeaderView, "text": "OPIS NAPAKE", "type": "HeaderViewItem", "visible": True}
- HEAD
-centralWidget_comboBox_ComboBox_2 = {"container": apollo_centralWidget_QStackedWidget, "name": "comboBox", "occurrence": 2, "type": "ComboBox", "visible": 1}
-comboBox_lbPixmap_QLabel_2 = {"container": centralWidget_comboBox_ComboBox_2, "name": "lbPixmap", "type": "QLabel", "visible": 1}
-
 centralWidget_sldVolume_QSlider = {"container": apollo_centralWidget_QFrame, "name": "sldVolume", "type": "QSlider", "visible": 1}
 frWizardPlace_VRSTA_ZDRAVLJENJA_WizardTitle = {"container": apollo_frWizardPlace_WizardWidget, "text": "VRSTA ZDRAVLJENJA", "type": "WizardTitle", "unnamed": 1, "visible": 1}
 frWizardPlace_Mehko_tkivo_WizardButton = {"container": apollo_frWizardPlace_WizardWidget, "text": "Mehko tkivo", "type": "WizardButton", "unnamed": 1, "visible": 1}
@@ -935,4 +931,3 @@ aivComboBoxPopup_Rez_QModelIndex = {"column": 0, "container": apollo_aivComboBox
 centralWidget_wdSlider_Slider = {"container": apollo_centralWidget_QStackedWidget, "name": "wdSlider", "type": "Slider", "visible": 1}
 apollo_DA_QPushButton = {"text": "DA", "type": "QPushButton", "unnamed": 1, "visible": 1, "window": apollo_MainWindow}
 apollo_NE_QPushButton = {"text": "NE", "type": "QPushButton", "unnamed": 1, "visible": 1, "window": apollo_MainWindow}
-origin/main
