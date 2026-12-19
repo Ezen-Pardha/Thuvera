@@ -600,3 +600,4 @@ centralWidget_lbHeader_QLabel_5 = {"container": apollo_centralWidget_QStackedWid
 centralWidget_lbHeader_QLabel_4 = {"container": apollo_centralWidget_QStackedWidget, "name": "lbHeader", "occurrence": 4, "type": "QLabel", "visible": 1}
 tvPresets_t1_QModelIndex = {"column": 0, "container": apollo_tvPresets_PresetsTable, "text": "t1", "type": "QModelIndex"}
 tvPresets_t2_QModelIndex = {"column": 0, "container": apollo_tvPresets_PresetsTable, "text": "t2", "type": "QModelIndex"}
+keyboardFrame_K_KeyButtonLetter = {"container": apollo_keyboardFrame_QFrame, "text": "K", "type": "KeyButtonLetter", "unnamed": 1, "visible": 1}
