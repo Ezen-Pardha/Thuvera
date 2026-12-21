@@ -398,8 +398,5 @@ def main():
     clickButton(waitForObject(names.question_OK_QPushButton))
     snooze(2)
     clickButton(waitForObject(names.frToolbar_tbDeletePreset_QToolButton))
-    snooze(2)
-    mouseClick(waitForObjectItem(names.apollo_tvPresets_PresetsTable, "thuvera"))
-    snooze(2)
-    clickButton(waitForObject(names.question_OK_QPushButton))   
+  
     
