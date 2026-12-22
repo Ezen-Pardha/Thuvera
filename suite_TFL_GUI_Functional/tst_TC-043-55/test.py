@@ -36,13 +36,18 @@ def enter_ready_state():
 
 
 def open_service_mode():
-
-    currentApplicationContext().detach()
-    snooze(3)
-
+    try:
+        context = currentApplicationContext()
+        context.detach()
+        snooze(3)
+        test.log("AUT context detached")
+    except Exception as error:
+        test.log("Error while closing AUT: " + str(error))
     startApplication("apollo")
 
+
     clickButton(waitForObject(names.frmPopup_pbAccept_QPushButton))
+
 
     service_mode_login()
 
@@ -62,8 +67,6 @@ def open_system_event_log():
 def verify_event_log():
 
     waitForObject(names.tabSystemEventLog_tableView_QTableView)
-
-    # test.vp("verified system event logs")
 
 
 def test_standby_to_ready():

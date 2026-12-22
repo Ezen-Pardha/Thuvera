@@ -41,9 +41,13 @@ def main():
 
     snooze(2)
 
-    currentApplicationContext().detach()
-    snooze(3)
-
+    try:
+            context = currentApplicationContext()
+            context.detach()
+            snooze(3)
+            test.log("AUT context detached")
+    except Exception as error:
+            test.log("Error while closing AUT: " + str(error))
     startApplication("apollo")
 
     service_mode_login()

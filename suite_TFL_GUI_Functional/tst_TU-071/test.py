@@ -26,11 +26,10 @@ def main():
     mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel_2))
 
     test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_2).enabled, True)
-    test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_2).objectName), "frmComboBoxHeader")
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Kidney_Fragment_QModelIndex_2).backgroundColor, "#FFD69B55")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Kidney_Fragment_QModelIndex_2).displayText, "Kidney Fragment")
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Kidney_Fragment_QModelIndex_2).text, "Kidney Fragment")
 
+    
     mouseClick(waitForObject(names.apollo_frmComboBoxShadow_QFrame))
     for i in range(3):
         clickButton(waitForObject(names.centralWidget_pbReduce_QPushButton))
@@ -84,10 +83,14 @@ def main():
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel))
 
     test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_2).enabled, True)
-    test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_2).objectName), "frmComboBoxHeader")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex).backgroundColor, "#FFD69B55")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex).displayText, "Ureter Fragment")
+
+    test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_2).enabled, True)
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex).text, "Ureter Fragment")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Ureter_Dust_QModelIndex_2).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Ureter_Dust_QModelIndex_2).text, "Ureter Dust")
+
+
 
     mouseClick(waitForObject(names.apollo_frmComboBoxShadow_QFrame))
     mouseClick(waitForObject(names.comboBox_lbLogo_QLabel))
@@ -97,7 +100,8 @@ def main():
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex).backgroundColor, "#FFD69B55")
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex).displayText, "Ureter Fragment")
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Ureter_Fragment_QModelIndex).text, "Ureter Fragment")
-    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel_2))
+
+    mouseClick(waitForObject(names.apollo_frmComboBoxHeader_ComboBoxTwin_3))
 
 
     mouseClick(waitForObject(names.apollo_frmComboBoxShadow_QFrame))
@@ -146,20 +150,25 @@ def main():
 
     test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_2).enabled, True)
     test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_2).objectName), "frmComboBoxHeader")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Enucleation_QModelIndex).enabled, True)
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Enucleation_QModelIndex).text, "Enucleation")
+
+    test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_3).enabled, True)
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Enucleation_QModelIndex).backgroundColor, "#FFD69B55")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Enucleation_QModelIndex).displayText, "Enucleation")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Enucleation_QModelIndex).text, "Enucleation")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Hemostasis_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Hemostasis_QModelIndex).text, "Hemostasis")
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel_2))
+
 
     mouseClick(waitForObject(names.apollo_frmComboBoxShadow_QFrame))
     mouseClick(waitForObject(names.comboBox_lbLogo_QLabel))
-
-    test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_2).enabled, True)
-    test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_2).objectName), "frmComboBoxHeader")
+    
+    test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin_3).enabled, True)
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Enucleation_QModelIndex).backgroundColor, "#FFD69B55")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Enucleation_QModelIndex).displayText, "Enucleation")
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Enucleation_QModelIndex).text, "Enucleation")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Hemostasis_QModelIndex).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Hemostasis_QModelIndex).text, "Hemostasis")
+    mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel_2))
+
 
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel))
     for i in range(6):

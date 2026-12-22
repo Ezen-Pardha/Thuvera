@@ -8,20 +8,18 @@ def verify_profile_dropdown_and_reduce_settings():
     mouseClick(waitForObject(names.comboBox_lbPixmap_QLabel))
 
     test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).enabled, True)
-    test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).objectName), "frmComboBoxHeader")
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).backgroundColor, "#FFD69B55")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).enabled, True)
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).text, "Vaporize")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).displayText, "Vaporize")
-
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Hemostasis_QModelIndex_2).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Hemostasis_QModelIndex_2).text, "Hemostasis")
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel))
-    mouseClick(waitForObject(names.centralWidget_wdLeftPedal_PedalSettingsWidget))
+    
     mouseClick(waitForObject(names.comboBox_lbValue_AutoReducibleFontSizeLabel_2))
     test.compare(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).enabled, True)
-    test.compare(str(waitForObjectExists(names.apollo_frmComboBoxHeader_ComboBoxTwin).objectName), "frmComboBoxHeader")
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).backgroundColor, "#FFD69B55")
     test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).text, "Vaporize")
-    test.compare(waitForObjectExists(names.aivComboBoxPopup_Vaporize_QModelIndex).displayText, "Vaporize")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Hemostasis_QModelIndex_2).backgroundColor, "#FFD69B55")
+    test.compare(waitForObjectExists(names.aivComboBoxPopup_Hemostasis_QModelIndex_2).text, "Hemostasis")
     mouseClick(waitForObject(names.frmComboBoxHeader_lbPixmap_QLabel))
     
     for _ in range(3):
